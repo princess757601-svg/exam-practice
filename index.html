@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>一年級期末闖關練習｜國語 × 數學</title>
+<style>
+  :root{
+    --bg1:#fef6e4; --bg2:#e0f7fa;
+    --pink:#ff8fab; --pink-d:#e05f86;
+    --blue:#5ec5e6; --blue-d:#2f9fc4;
+    --green:#7ed957; --green-d:#56b82e;
+    --yellow:#ffd23f; --orange:#ff9f45;
+    --purple:#b388eb; --purple-d:#8a5fd6;
+    --ink:#384150; --card:#ffffff;
+    --ok:#38b000; --no:#ef476f;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Segoe UI",sans-serif;
+    color:var(--ink);
+    background:linear-gradient(160deg,var(--bg1),var(--bg2));
+    min-height:100vh;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:14px 14px 60px;}
+  /* ---- Header ---- */
+  header{text-align:center; padding:10px 0 4px;}
+  header h1{
+    font-size:clamp(22px,5vw,30px); margin:6px 0 2px;
+    color:var(--pink-d); text-shadow:1px 2px 0 #fff;
+  }
+  header p{margin:0; color:#7a8190; font-size:14px;}
+  /* ---- Subject tabs ---- */
+  .tabs{display:flex; gap:10px; margin:14px 0;}
+  .tab{
+    flex:1; border:none; cursor:pointer; font-family:inherit;
+    padding:14px 6px; border-radius:18px; font-size:clamp(17px,4.5vw,22px); font-weight:800;
+    color:#fff; box-shadow:0 4px 0 rgba(0,0,0,.12); transition:transform .08s;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .tab:active{transform:translateY(2px);}
+  .tab.chinese{background:linear-gradient(var(--pink),var(--pink-d));}
+  .tab.math{background:linear-gradient(var(--blue),var(--blue-d));}
+  .tab.off{filter:grayscale(.55) brightness(1.05); box-shadow:0 4px 0 rgba(0,0,0,.08); opacity:.7;}
+  /* ---- Cards grid ---- */
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px;}
+  .ucard{
+    border:none; cursor:pointer; font-family:inherit; text-align:left;
+    background:var(--card); border-radius:18px; padding:16px 14px;
+    box-shadow:0 4px 14px rgba(80,90,120,.14); transition:transform .08s;
+    display:flex; flex-direction:column; gap:6px; min-height:96px;
+  }
+  .ucard:active{transform:scale(.97);}
+  .ucard .emoji{font-size:30px;}
+  .ucard .uname{font-size:clamp(15px,3.8vw,18px); font-weight:800;}
+  .ucard .ucount{font-size:12px; color:#9aa1b0;}
+  .ucard.hot{outline:3px solid var(--yellow); position:relative;}
+  .ucard.hot::after{content:"★重點"; position:absolute; top:-10px; right:8px; background:var(--orange); color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:10px;}
+  /* ---- Level buttons ---- */
+  .levels{display:flex; flex-direction:column; gap:14px; margin-top:8px;}
+  .level{
+    border:none; cursor:pointer; font-family:inherit; color:#fff; font-weight:800;
+    border-radius:20px; padding:20px; font-size:20px; box-shadow:0 5px 0 rgba(0,0,0,.13);
+    display:flex; align-items:center; justify-content:space-between; transition:transform .08s;
+  }
+  .level:active{transform:translateY(2px);}
+  .level small{font-weight:600; font-size:13px; opacity:.95;}
+  .lv-basic{background:linear-gradient(var(--green),var(--green-d));}
+  .lv-adv{background:linear-gradient(var(--orange),#e07a1f);}
+  .lv-chal{background:linear-gradient(var(--purple),var(--purple-d));}
+  /* ---- Quiz ---- */
+  .qtop{display:flex; align-items:center; gap:10px; margin:6px 0 12px;}
+  .progress{flex:1; height:14px; background:#e7ecf3; border-radius:10px; overflow:hidden;}
+  .bar{height:100%; width:0; background:linear-gradient(90deg,var(--green),var(--yellow)); transition:width .3s;}
+  .score{font-weight:800; color:var(--orange); white-space:nowrap;}
+  .qcard{
+    background:var(--card); border-radius:22px; padding:22px 18px;
+    box-shadow:0 6px 18px rgba(80,90,120,.15);
+  }
+  .qmeta{font-size:13px; color:#9aa1b0; margin-bottom:6px;}
+  .qtext{font-size:clamp(19px,5vw,24px); font-weight:800; line-height:1.55; margin-bottom:18px;}
+  .opts{display:flex; flex-direction:column; gap:12px;}
+  .opt{
+    border:3px solid #e7ecf3; background:#fbfcff; cursor:pointer; font-family:inherit;
+    border-radius:16px; padding:16px; font-size:clamp(18px,4.6vw,22px); font-weight:700; text-align:left;
+    color:var(--ink); transition:transform .06s, background .15s, border-color .15s;
+    display:flex; align-items:center; gap:12px;
+  }
+  .opt:active{transform:scale(.98);}
+  .opt .badge{
+    width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0; font-size:16px;
+  }
+  .opt.correct{border-color:var(--ok); background:#e9ffe1;}
+  .opt.correct .badge{background:var(--ok);}
+  .opt.wrong{border-color:var(--no); background:#ffe7ee;}
+  .opt.wrong .badge{background:var(--no);}
+  .opt.dim{opacity:.5;}
+  .feedback{margin-top:16px; border-radius:16px; padding:14px; font-size:16px; font-weight:700; display:none; line-height:1.55;}
+  .feedback.show{display:block; animation:pop .25s;}
+  .feedback.good{background:#e9ffe1; color:#2c7a18; border:2px solid #b6e8a3;}
+  .feedback.bad{background:#fff2f6; color:#b3284e; border:2px solid #ffc2d4;}
+  .feedback .explain{display:block; margin-top:6px; font-weight:600; color:#5a6373;}
+  @keyframes pop{from{transform:scale(.85); opacity:0;} to{transform:scale(1); opacity:1;}}
+  .nextbtn{
+    margin-top:16px; width:100%; border:none; cursor:pointer; font-family:inherit;
+    background:linear-gradient(var(--blue),var(--blue-d)); color:#fff; font-weight:800;
+    border-radius:16px; padding:16px; font-size:20px; box-shadow:0 4px 0 rgba(0,0,0,.13);
+    display:none;
+  }
+  .nextbtn.show{display:block;}
+  .nextbtn:active{transform:translateY(2px);}
+  /* ---- Result ---- */
+  .result{background:var(--card); border-radius:24px; padding:28px 20px; text-align:center; box-shadow:0 6px 18px rgba(80,90,120,.15);}
+  .result .big{font-size:64px; line-height:1;}
+  .result h2{font-size:26px; margin:10px 0 4px; color:var(--pink-d);}
+  .result .stars{font-size:40px; letter-spacing:4px; margin:8px 0;}
+  .result .msg{font-size:17px; color:#5a6373; margin-bottom:18px;}
+  .result .rscore{font-size:20px; font-weight:800; color:var(--orange);}
+  /* ---- Back / nav ---- */
+  .backbar{display:flex; gap:10px; margin:4px 0 12px;}
+  .backbtn{
+    border:none; cursor:pointer; font-family:inherit; background:#fff; color:var(--ink);
+    font-weight:800; border-radius:14px; padding:10px 16px; font-size:15px;
+    box-shadow:0 3px 8px rgba(80,90,120,.12);
+  }
+  .backbtn:active{transform:translateY(1px);}
+  .sectitle{font-size:clamp(18px,4.5vw,22px); font-weight:800; margin:6px 0 12px; color:var(--ink); display:flex; align-items:center; gap:8px;}
+  .hide{display:none !important;}
+  #screenUnits, #screenQuiz, #screenResult{animation:fadein .22s ease;}
+  @keyframes fadein{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+  .floaty{position:fixed; pointer-events:none; font-size:34px; animation:rise 1.1s ease-out forwards; z-index:99;}
+  @keyframes rise{from{transform:translateY(0) scale(.6); opacity:1;} to{transform:translateY(-160px) scale(1.3); opacity:0;}}
+  footer{text-align:center; color:#aab; font-size:12px; margin-top:24px;}
+  .soundtoggle{position:fixed; top:10px; right:12px; background:#fff; border:none; border-radius:50%; width:42px; height:42px; font-size:20px; cursor:pointer; box-shadow:0 3px 8px rgba(80,90,120,.18);}
+  /* ---- 手寫單元卡標記 ---- */
+  .ucard.pen{outline:3px solid var(--blue); position:relative;}
+  .ucard.pen::after{content:"✍️手寫"; position:absolute; top:-10px; right:8px; background:var(--blue-d); color:#fff; font-size:11px; font-weight:800; padding:2px 8px; border-radius:10px;}
+  /* ---- 難度小標籤 ---- */
+  .diffbadge{display:inline-block; font-size:12px; font-weight:800; padding:2px 8px; border-radius:8px; margin-left:6px; color:#fff; vertical-align:middle;}
+  .db-basic{background:var(--green-d);} .db-adv{background:#e07a1f;} .db-chal{background:var(--purple-d);}
+  /* ---- 手寫板 ---- */
+  .penbar{display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap;}
+  .pentool{border:2px solid #e7ecf3; background:#fff; border-radius:12px; padding:9px 14px; font-family:inherit; font-weight:700; font-size:16px; cursor:pointer;}
+  .pentool.on{background:var(--blue); color:#fff; border-color:var(--blue-d);}
+  #padCanvas{width:100%; height:240px; border-radius:16px; border:3px dashed #cdd6e2; touch-action:none; display:block;
+    background:
+      linear-gradient(#f3b6c8,#f3b6c8) center center/100% 2px no-repeat,
+      linear-gradient(#f3b6c8,#f3b6c8) center center/2px 100% no-repeat,
+      #fffef9;
+  }
+  .revealbtn{margin-top:12px; width:100%; border:none; cursor:pointer; font-family:inherit; background:linear-gradient(var(--yellow),var(--orange)); color:#7a4a00; font-weight:800; border-radius:14px; padding:14px; font-size:18px; box-shadow:0 4px 0 rgba(0,0,0,.12);}
+  .revealbtn:active{transform:translateY(2px);}
+  .answerbox{margin-top:14px; text-align:center;}
+  .answerbox .anslbl{font-size:14px; color:#9aa1b0;}
+  .answerbox .ansbig{font-size:50px; font-weight:800; color:var(--pink-d); letter-spacing:6px; margin:8px 0; line-height:1.2;}
+  .answerbox .ansexp{font-size:15px; color:#5a6373; margin-top:4px;}
+  .selfcheck{display:flex; gap:10px; margin-top:14px;}
+  .selfcheck button{flex:1; border:none; cursor:pointer; font-family:inherit; font-weight:800; border-radius:14px; padding:15px; font-size:17px; box-shadow:0 4px 0 rgba(0,0,0,.12); color:#fff;}
+  .selfcheck button:active{transform:translateY(2px);}
+  .sc-ok{background:linear-gradient(var(--green),var(--green-d));}
+  .sc-retry{background:linear-gradient(var(--orange),#e07a1f);}
+  /* 改錯字：圈出錯字 */
+  .fixwrap{background:#fff; border:2px solid #e7ecf3; border-radius:14px; padding:16px; margin-bottom:6px;}
+  .fixinstr{font-size:14px; color:#7a8190; margin-bottom:12px; font-weight:700; line-height:1.5;}
+  .fixsentence{font-size:28px; line-height:1.9; display:flex; flex-wrap:wrap; gap:2px;}
+  .fixchar{cursor:pointer; min-width:40px; height:42px; display:flex; align-items:center; justify-content:center; border:3px solid transparent; border-radius:8px; transition:transform .06s;}
+  .fixchar:active{transform:scale(.85);}
+  .fixchar.circled{border-color:var(--no); border-radius:50%; color:var(--no); font-weight:800;}
+  .fixchar.nope{border-color:#ffc2d4; background:#fff2f6;}
+  /* ---- 題目圖像（月曆 / 錢幣 / 積木 / 圖卡）---- */
+  .qvisual{margin:0 0 16px;}
+  .qvisual:empty{display:none;}
+  /* 月曆 */
+  .calwrap{background:#fff; border:2px solid #ffd7e3; border-radius:14px; padding:8px; overflow-x:auto;}
+  .caltitle{text-align:center; font-weight:800; color:var(--pink-d); margin-bottom:6px; font-size:17px;}
+  table.cal{border-collapse:collapse; width:100%; min-width:300px;}
+  table.cal th, table.cal td{border:1px solid #f0c9d6; text-align:center; padding:7px 2px; font-size:15px; font-weight:700; width:14.2%; height:34px;}
+  table.cal th{background:#ffeef3; color:#8a909c;}
+  table.cal th.wend{color:var(--pink-d);}
+  td.cal-d.wend{color:var(--pink-d);}
+  td.cal-d.mark{background:var(--yellow); color:#7a4a00; border-radius:50%;}
+  /* 錢幣 */
+  .coins{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:12px; background:#fff; border:2px solid #e7ecf3; border-radius:14px;}
+  .coin{display:flex; align-items:center; justify-content:center; border-radius:50%; font-weight:800; color:#5a4a1a; box-shadow:0 2px 4px rgba(0,0,0,.18); border:2px solid rgba(0,0,0,.12);}
+  .coin::after{content:"元"; font-size:10px; margin-left:1px;}
+  .coin-50{width:58px; height:58px; background:radial-gradient(circle at 35% 30%,#ffe89a,#f5c531); font-size:19px;}
+  .coin-10{width:50px; height:50px; background:radial-gradient(circle at 35% 30%,#eef2f6,#c7ccd3); font-size:16px;}
+  .coin-5{width:44px; height:44px; background:radial-gradient(circle at 35% 30%,#f3c79c,#dd9a63); font-size:15px;}
+  .coin-1{width:38px; height:38px; background:radial-gradient(circle at 35% 30%,#f0d6b0,#dcb887); font-size:14px;}
+  /* 積木（十／個）*/
+  .blocks{display:flex; gap:16px; align-items:flex-end; justify-content:center; padding:14px; background:#fff; border:2px solid #e7ecf3; border-radius:14px; flex-wrap:wrap;}
+  .blkgrp{text-align:center;}
+  .blklbl{font-size:12px; color:#9aa1b0; font-weight:700; margin-top:6px;}
+  .rods{display:flex; gap:6px; align-items:flex-end; min-height:82px;}
+  .cubes{display:flex; gap:4px; flex-wrap:wrap; max-width:130px; align-items:flex-end; min-height:82px;}
+  .rod{width:17px; height:80px; background:repeating-linear-gradient(#86cdf2 0 7px,#54addf 7px 8px); border:1px solid #3f96c8; border-radius:3px;}
+  .cube{width:16px; height:16px; background:#ffd23f; border:1px solid #e0a800; border-radius:3px;}
+  /* 圖卡（應用題）*/
+  .pics{background:#fff; border:2px solid #e7ecf3; border-radius:14px; padding:14px;}
+  .picrow{font-size:30px; line-height:1.5; letter-spacing:3px; word-break:break-word;}
+  .picnote{font-size:15px; color:#e0662f; margin-top:8px; font-weight:800;}
+  /* 量量看（物品＋測量單位對齊）*/
+  .measure{background:#fff; border:2px solid #e7ecf3; border-radius:14px; padding:14px; overflow-x:auto;}
+  .mrow{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+  .mrow:last-child{margin-bottom:0;}
+  .mlabel{font-size:15px; font-weight:800; white-space:nowrap; min-width:62px; color:var(--ink);}
+  .objbar{height:22px; border-radius:11px; margin-bottom:3px; min-width:30px; box-shadow:0 1px 3px rgba(0,0,0,.18);}
+  .munits{display:flex;}
+  .munits .u{width:30px; text-align:center; font-size:21px; flex:0 0 30px; line-height:1.2;}
+  /* 信件・卡片 版面 */
+  .letter{position:relative; background:linear-gradient(160deg,#fffdf5,#fff3f8); border:2px dashed #f0a8c0; border-radius:16px; padding:20px 22px; box-shadow:0 4px 12px rgba(120,90,110,.12); font-size:18px; line-height:2;}
+  .lt-deco{position:absolute; top:10px; right:14px; font-size:24px;}
+  .lt-to{font-weight:800; font-size:20px; color:var(--ink);}
+  .lt-body{margin:6px 0 6px 22px;}
+  .lt-wish{margin:8px 0 0 10px; font-weight:700; color:var(--pink-d);}
+  .lt-from{text-align:right; font-weight:800; margin-top:12px; font-size:19px;}
+  .lt-date{text-align:right; color:#9aa1b0; font-size:14px; margin-top:2px;}
+</style>
+</head>
+<body>
+<button class="soundtoggle" id="soundBtn" title="音效開關">🔊</button>
+<div class="wrap">
+  <header>
+    <h1 id="mainTitle">🌈 一年級期末闖關 🌈</h1>
+    <p>國語 × 數學　點一點，馬上知道對不對！</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab chinese" id="tabChinese">📖 國語</button>
+    <button class="tab math off" id="tabMath">🔢 數學</button>
+  </div>
+
+  <!-- 單元選擇 -->
+  <section id="screenUnits">
+    <div class="sectitle" id="unitsTitle">📖 選一個單元來練習</div>
+    <div class="grid" id="unitsGrid"></div>
+  </section>
+
+  <!-- 答題 -->
+  <section id="screenQuiz" class="hide">
+    <div class="backbar"><button class="backbtn" id="quizBack">← 回單元</button></div>
+    <div class="qtop">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="score" id="scoreLbl">⭐ 0</div>
+    </div>
+    <div class="qcard">
+      <div class="qmeta" id="qmeta"></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="qvisual" id="qvisual"></div>
+      <div class="fixwrap hide" id="fixchar">
+        <div class="fixinstr">👆 點一下你覺得寫錯的字（會圈起來），再把正確的字寫在格子裡</div>
+        <div class="fixsentence" id="fixSentence"></div>
+      </div>
+      <div class="opts" id="opts"></div>
+      <div class="writepad hide" id="writepad">
+        <div class="penbar">
+          <button class="pentool" data-pen="ink">✏️ 筆</button>
+          <button class="pentool" data-pen="erase">🧽 橡皮擦</button>
+          <button class="pentool" id="clearPad">🗑️ 全部清除</button>
+        </div>
+        <canvas id="padCanvas"></canvas>
+        <button class="revealbtn" id="revealBtn">👀 看答案</button>
+        <div class="answerbox hide" id="answerBox"></div>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <button class="nextbtn" id="nextBtn">下一題 →</button>
+    </div>
+  </section>
+
+  <!-- 結算 -->
+  <section id="screenResult" class="hide">
+    <div class="result">
+      <div class="big" id="resEmoji">🎉</div>
+      <h2 id="resTitle">闖關完成！</h2>
+      <div class="stars" id="resStars"></div>
+      <div class="rscore" id="resScore"></div>
+      <div class="msg" id="resMsg"></div>
+      <div class="levels">
+        <button class="level lv-basic" id="againBtn"><span>🔄 再玩一次</span><small>同一個單元再練習</small></button>
+        <button class="level lv-chal" id="otherUnitBtn"><span>📚 換個單元</span><small>練習別的題目</small></button>
+      </div>
+    </div>
+  </section>
+
+  <footer>給最棒的你 💛 慢慢來，每題都是進步</footer>
+</div>
+
+<script>
+/* =========================================================
+   題庫：原始考題 + 類似題 + 進階版（基礎 / 進階 / 挑戰）
+   每題：q 題目, o 選項, a 正解索引, e 小提示
+   ========================================================= */
+const BANK = {
+chinese:{ label:"國語", emoji:"📖", units:[
+  /* ---------- 量詞（重點）---------- */
+  {id:"qc", name:"量詞的運用", emoji:"🏷️", hot:true, levels:{
+    basic:[
+      {q:"一（　）牛", o:["頭","張","條"], a:0, e:"牛、馬、羊等大動物常用「頭」：一頭牛。"},
+      {q:"一（　）書", o:["本","顆","隻"], a:0, e:"書、課本用「本」：一本書。"},
+      {q:"一（　）紙", o:["張","匹","棵"], a:0, e:"紙、桌子、椅子用「張」：一張紙。"},
+      {q:"一（　）魚", o:["條","頭","朵"], a:0, e:"魚、河、褲子用「條」：一條魚。"},
+      {q:"一（　）花", o:["朵","隻","本"], a:0, e:"花用「朵」：一朵花。"},
+      {q:"一（　）樹", o:["棵","張","頭"], a:0, e:"樹、草用「棵」：一棵樹。"},
+      {q:"一（　）小狗", o:["隻","頭","張"], a:0, e:"小動物、鳥用「隻」：一隻小狗。"},
+      {q:"一（　）汽車", o:["臺","朵","枝"], a:0, e:"車子、電視用「臺」：一臺汽車。"}
+    ],
+    adv:[
+      {q:"一（　）彩虹", o:["道","隻","張"], a:0, e:"彩虹、光用「道」：一道彩虹。"},
+      {q:"一（　）窗戶", o:["扇","條","顆"], a:0, e:"門、窗用「扇」：一扇窗戶。"},
+      {q:"一（　）剪刀", o:["把","顆","道"], a:0, e:"剪刀、雨傘、椅子用「把」：一把剪刀。"},
+      {q:"一（　）西瓜", o:["顆","張","匹"], a:0, e:"圓圓的東西用「顆」：一顆西瓜。"},
+      {q:"一（　）獅子", o:["頭","道","枝"], a:0, e:"獅子等大動物用「頭」：一頭獅子。"},
+      {q:"一（　）馬", o:["匹","頭","隻"], a:0, e:"馬最常用「匹」：一匹馬。"},
+      {q:"一（　）鉛筆", o:["枝","張","顆"], a:0, e:"筆、花用「枝」：一枝鉛筆。"},
+      {q:"兩（　）小蝸牛", o:["隻","枝","道"], a:0, e:"小動物用「隻」：兩隻小蝸牛。"}
+    ],
+    chal:[
+      {q:"一陣陣的（　）", o:["涼風","彩虹","西瓜"], a:0, e:"「一陣陣」配風：一陣陣的涼風。"},
+      {q:"一圈圈的（　）", o:["波紋","落葉","蘋果"], a:0, e:"水面是「一圈圈的波紋」。"},
+      {q:"一顆顆的（　）", o:["蘋果","涼風","波紋"], a:0, e:"圓圓的水果是「一顆顆」。"},
+      {q:"一片片的（　）", o:["落葉","涼風","獅子"], a:0, e:"葉子、雲用「一片片」。"},
+      {q:"一朵朵的（　）", o:["白雲","剪刀","馬"], a:0, e:"雲、花用「一朵朵」。"},
+      {q:"下面哪一個量詞「用對了」？", o:["一頭牛","一頭書","一頭花"], a:0, e:"「頭」用在大動物，所以「一頭牛」對。"},
+      {q:"下面哪一個量詞「用錯了」？", o:["一隻彩虹","一隻貓","一隻鳥"], a:0, e:"彩虹要用「道」，「一隻彩虹」是錯的。"},
+      {q:"「三（　）紙」要用哪個量詞？", o:["張","顆","頭"], a:0, e:"紙用「張」：三張紙。"}
+    ]
+  }},
+  /* ---------- 的 / 得（重點）---------- */
+  {id:"de", name:"的 / 得 分辨", emoji:"✍️", hot:true, levels:{
+    basic:[
+      {q:"紅色（　）蘋果", o:["的","得"], a:0, e:"名詞（蘋果）前面用「的」。"},
+      {q:"跑（　）很快", o:["得","的"], a:0, e:"動作後面說「做得怎麼樣」用「得」。"},
+      {q:"可愛（　）小狗", o:["的","得"], a:0, e:"形容名詞用「的」：可愛的小狗。"},
+      {q:"字寫（　）很漂亮", o:["得","的"], a:0, e:"「寫得很漂亮」，動作後用「得」。"},
+      {q:"美麗（　）花朵", o:["的","得"], a:0, e:"名詞前用「的」：美麗的花朵。"},
+      {q:"笑（　）很開心", o:["得","的"], a:0, e:"「笑得很開心」用「得」。"}
+    ],
+    adv:[
+      {q:"妹妹畫（　）很好看。", o:["得","的"], a:0, e:"「畫得很好看」，動作後用「得」。"},
+      {q:"這是我（　）書包。", o:["的","得"], a:0, e:"名詞（書包）前用「的」。"},
+      {q:"弟弟跳（　）好高。", o:["得","的"], a:0, e:"「跳得好高」用「得」。"},
+      {q:"天上（　）星星好亮。", o:["的","得"], a:0, e:"名詞（星星）前用「的」。"},
+      {q:"他唱（　）很好聽。", o:["得","的"], a:0, e:"「唱得很好聽」用「得」。"},
+      {q:"媽媽煮（　）菜很好吃。", o:["的","得"], a:0, e:"「媽媽煮的菜」，後面接名詞菜用「的」。"}
+    ],
+    chal:[
+      {q:"哪一句「正確」？", o:["他跑得很快","他跑的很快","他的跑很快"], a:0, e:"動作後面用「得」：跑得很快。"},
+      {q:"哪一句「正確」？", o:["這是漂亮的衣服","這是漂亮得衣服","這是漂亮地衣服"], a:0, e:"名詞前用「的」：漂亮的衣服。"},
+      {q:"「小鳥飛（　）很高，停在高高（　）樹上。」依序要填？", o:["得、的","的、得","得、得"], a:0, e:"飛得很高（得）、高高的樹上（的）。"},
+      {q:"下面哪一句「用錯了」？", o:["我寫的很慢","他唱得很好","這是紅色的車"], a:0, e:"「寫得很慢」才對，「我寫的很慢」用錯。"},
+      {q:"「哥哥（　）字寫（　）很整齊。」依序填？", o:["的、得","得、的","的、的"], a:0, e:"哥哥的字（的）、寫得很整齊（得）。"},
+      {q:"哪一句「正確」？", o:["風吹得樹葉沙沙響","風吹的樹葉沙沙響"], a:0, e:"動作（吹）後面用「得」。"}
+    ]
+  }},
+  /* ---------- 在 / 再（重點）---------- */
+  {id:"zai", name:"在 / 再 分辨", emoji:"🔄", hot:true, levels:{
+    basic:[
+      {q:"我（　）家裡寫功課。", o:["在","再"], a:0, e:"表示「地方」用「在」：在家裡。"},
+      {q:"吃完飯（　）看電視。", o:["再","在"], a:0, e:"「接下來、又一次」用「再」。"},
+      {q:"明天（　）見！", o:["再","在"], a:0, e:"「再見」是下次再見面，用「再」。"},
+      {q:"媽媽（　）煮飯。", o:["在","再"], a:0, e:"「正在做」用「在」：在煮飯。"},
+      {q:"我把書放（　）桌上。", o:["在","再"], a:0, e:"表示地方用「在」：在桌上。"},
+      {q:"先洗手，（　）吃飯。", o:["再","在"], a:0, e:"先…再…，下一步用「再」。"}
+    ],
+    adv:[
+      {q:"爸爸正（　）鋸木頭。", o:["在","再"], a:0, e:"「正在做」用「在」。"},
+      {q:"我住（　）台北。", o:["在","再"], a:0, e:"表示地方用「在」。"},
+      {q:"這一題我想（　）算一次。", o:["再","在"], a:0, e:"「又一次」用「再」。"},
+      {q:"弟弟（　）公園玩。", o:["在","再"], a:0, e:"地方用「在」：在公園。"},
+      {q:"寫完功課（　）去玩。", o:["再","在"], a:0, e:"做完一件事，接下來用「再」。"},
+      {q:"老師（　）教室裡上課。", o:["在","再"], a:0, e:"地方用「在」：在教室裡。"}
+    ],
+    chal:[
+      {q:"「我先（　）草地上踢球，接著（　）去盪鞦韆。」依序填？", o:["在、再","再、在","在、在"], a:0, e:"在草地上（地方）、接著再去（下一步）。"},
+      {q:"「妹妹想吃布丁，媽媽要她吃完飯（　）吃。」", o:["再","在"], a:0, e:"吃完飯「再」吃，表示之後。"},
+      {q:"「我們坐（　）樹下聊天，最後說（　）見。」依序填？", o:["在、再","再、在","在、在"], a:0, e:"坐在樹下（地方）、說再見（再）。"},
+      {q:"哪一句「正確」？", o:["我在學校上課","我再學校上課"], a:0, e:"地方用「在」：在學校。"},
+      {q:"哪一句「正確」？", o:["吃完飯再刷牙","吃完飯在刷牙"], a:0, e:"之後做的事用「再」。"},
+      {q:"「現（　），你想吃什麼？」「跟爺爺揮手說（　）見。」依序填？", o:["在、再","再、在"], a:0, e:"現在（在）、再見（再）。"}
+    ]
+  }},
+  /* ---------- 注音寫寫看（手寫）---------- */
+  {id:"wz", name:"注音寫寫看", emoji:"✏️", pen:true, levels:{
+    basic:[
+      {w:1, q:"妹妹【寫】了一張卡片。　✏️ 寫出「寫」的注音", ans:"ㄒㄧㄝˇ", e:"寫＝ㄒㄧㄝˇ。"},
+      {w:1, q:"大家吃飽飯，趴在桌上【休】息一下。　✏️ 寫出「休」的注音", ans:"ㄒㄧㄡ", e:"休＝ㄒㄧㄡ（休息）。"},
+      {w:1, q:"微風吹來，湖【面】上出現波紋。　✏️ 寫出「面」的注音", ans:"ㄇㄧㄢˋ", e:"面＝ㄇㄧㄢˋ。"},
+      {w:1, q:"農夫希望今年可以大豐【收】。　✏️ 寫出「收」的注音", ans:"ㄕㄡ", e:"收＝ㄕㄡ（豐收）。"},
+      {w:1, q:"小琪在卡片上畫了一顆愛【心】。　✏️ 寫出「心」的注音", ans:"ㄒㄧㄣ", e:"心＝ㄒㄧㄣ。"},
+      {w:1, q:"王爺爺每天很【早】就起床。　✏️ 寫出「早」的注音", ans:"ㄗㄠˇ", e:"早＝ㄗㄠˇ。"}
+    ],
+    adv:[
+      {w:1, q:"看到奇怪的事，一定要快點告【訴】我。　✏️ 寫出「訴」的注音", ans:"ㄙㄨˋ", e:"訴＝ㄙㄨˋ（告訴）。"},
+      {w:1, q:"王爺爺到學【校】照顧花園。　✏️ 寫出「校」的注音", ans:"ㄒㄧㄠˋ", e:"校＝ㄒㄧㄠˋ（學校）。"},
+      {w:1, q:"小真把種子【埋】進土裡。　✏️ 寫出「埋」的注音", ans:"ㄇㄞˊ", e:"埋＝ㄇㄞˊ。"},
+      {w:1, q:"期待未來能【採】收甜美的果實。　✏️ 寫出「採」的注音", ans:"ㄘㄞˇ", e:"採＝ㄘㄞˇ（採收）。"},
+      {w:1, q:"這些瓜是奶奶辛苦種出來的，我們很幸【福】。　✏️ 寫出「福」的注音", ans:"ㄈㄨˊ", e:"幸福的「福」念ㄈㄨˊ。"},
+      {w:1, q:"小松鼠的臉上流著一點【汗】。　✏️ 寫出「汗」的注音", ans:"ㄏㄢˋ", e:"汗＝ㄏㄢˋ。"}
+    ],
+    chal:[
+      {w:1, q:"想送給在【校園】工作的阿公。　✏️ 寫出「校園」的注音", ans:"ㄒㄧㄠˋ ㄩㄢˊ", e:"校園＝ㄒㄧㄠˋ ㄩㄢˊ。"},
+      {w:1, q:"我們準備出發去探索【世界】。　✏️ 寫出「世界」的注音", ans:"ㄕˋ ㄐㄧㄝˋ", e:"世界＝ㄕˋ ㄐㄧㄝˋ。"},
+      {w:1, q:"這些瓜是奶奶【辛苦】種出來的。　✏️ 寫出「辛苦」的注音", ans:"ㄒㄧㄣ ㄎㄨˇ", e:"辛苦＝ㄒㄧㄣ ㄎㄨˇ。"},
+      {w:1, q:"大家分享了笑聲與【感動】。　✏️ 寫出「感動」的注音", ans:"ㄍㄢˇ ㄉㄨㄥˋ", e:"感動＝ㄍㄢˇ ㄉㄨㄥˋ。"},
+      {w:1, q:"寫一張卡片【祝福】辛苦的老師。　✏️ 寫出「祝福」的注音", ans:"ㄓㄨˋ ㄈㄨˊ", e:"祝福＝ㄓㄨˋ ㄈㄨˊ。"},
+      {w:1, q:"媽媽輕拍我的【肩膀】，叫醒我。　✏️ 寫出「肩膀」的注音", ans:"ㄐㄧㄢ ㄅㄤˇ", e:"肩膀＝ㄐㄧㄢ ㄅㄤˇ。"}
+    ]
+  }},
+  /* ---------- 國字寫寫看（手寫）---------- */
+  {id:"wc2", name:"國字寫寫看", emoji:"🖊️", pen:true, levels:{
+    basic:[
+      {w:1, q:"小偷大白天竟敢偷（ㄉㄨㄥ）西。　✏️ 寫出（ㄉㄨㄥ）的國字", ans:"東", e:"ㄉㄨㄥ＝東（東西）。"},
+      {w:1, q:"蛋糕真（ㄏㄠˇ）吃，大家都喜歡。　✏️ 寫出（ㄏㄠˇ）的國字", ans:"好", e:"ㄏㄠˇ＝好。"},
+      {w:1, q:"星期（ㄖˋ）的中午，大家一起吃飯。　✏️ 寫出（ㄖˋ）的國字", ans:"日", e:"ㄖˋ＝日（星期日）。"},
+      {w:1, q:"農夫在（ㄊㄧㄢˊ）裡種了很多菜。　✏️ 寫出（ㄊㄧㄢˊ）的國字", ans:"田", e:"ㄊㄧㄢˊ＝田。"},
+      {w:1, q:"王爺爺每天很（ㄗㄠˇ）就起床。　✏️ 寫出（ㄗㄠˇ）的國字", ans:"早", e:"ㄗㄠˇ＝早。"},
+      {w:1, q:"小真把種子（ㄇㄞˊ）進土裡。　✏️ 寫出（ㄇㄞˊ）的國字", ans:"埋", e:"ㄇㄞˊ＝埋。"}
+    ],
+    adv:[
+      {w:1, q:"微風吹來，湖面出現一陣陣波（ㄨㄣˊ）。　✏️ 寫出（ㄨㄣˊ）的國字", ans:"紋", e:"ㄨㄣˊ＝紋（波紋）。"},
+      {w:1, q:"小琪在卡片上畫了漂（ㄌㄧㄤˋ）的愛心。　✏️ 寫出（ㄌㄧㄤˋ）的國字", ans:"亮", e:"ㄌㄧㄤˋ＝亮（漂亮）。"},
+      {w:1, q:"期待未（ㄌㄞˊ）能採收甜美的果實。　✏️ 寫出（ㄌㄞˊ）的國字", ans:"來", e:"ㄌㄞˊ＝來（未來）。"},
+      {w:1, q:"這些瓜是奶奶辛（ㄎㄨˇ）種出來的。　✏️ 寫出（ㄎㄨˇ）的國字", ans:"苦", e:"ㄎㄨˇ＝苦（辛苦）。"},
+      {w:1, q:"我們能吃到，真的很幸（ㄈㄨˊ）。　✏️ 寫出（ㄈㄨˊ）的國字", ans:"福", e:"ㄈㄨˊ＝福（幸福）。"},
+      {w:1, q:"青蛙跳（ㄐㄧㄣˋ）井裡把氣球撿回來。　✏️ 寫出（ㄐㄧㄣˋ）的國字", ans:"進", e:"ㄐㄧㄣˋ＝進。"}
+    ],
+    chal:[
+      {w:1, q:"作品已經（ㄨㄢˊ）美了，不要畫蛇添足。　✏️ 寫出（ㄨㄢˊ）的國字", ans:"完", e:"ㄨㄢˊ＝完（完美）。"},
+      {w:1, q:"看見奇怪的事，一定要快點（ㄍㄠˋ）訴大家。　✏️ 寫出（ㄍㄠˋ）的國字", ans:"告", e:"ㄍㄠˋ＝告（告訴）。"},
+      {w:1, q:"連續多日下雨，（ㄉㄧˋ）處都積水了。　✏️ 寫出（ㄉㄧˋ）的國字", ans:"低", e:"ㄉㄧˋ＝低（低處）。"},
+      {w:1, q:"我們準備出發去探索（ㄕˋ）（ㄐㄧㄝˋ）。　✏️ 寫出（ㄕˋ ㄐㄧㄝˋ）的國字", ans:"世界", e:"ㄕˋ ㄐㄧㄝˋ＝世界。"},
+      {w:1, q:"寫一張（ㄓㄨˋ）（ㄈㄨˊ）的卡片送給老師。　✏️ 寫出（ㄓㄨˋ ㄈㄨˊ）的國字", ans:"祝福", e:"ㄓㄨˋ ㄈㄨˊ＝祝福。"},
+      {w:1, q:"媽媽輕拍我的（ㄐㄧㄢ）（ㄅㄤˇ）叫醒我。　✏️ 寫出（ㄐㄧㄢ ㄅㄤˇ）的國字", ans:"肩膀", e:"ㄐㄧㄢ ㄅㄤˇ＝肩膀。"}
+    ]
+  }},
+  /* ---------- 注音與聲調 ---------- */
+  {id:"zhuyin", name:"注音與聲調", emoji:"🔤", levels:{
+    basic:[
+      {q:"課文裡「貝殼」的「殼」，注音是？", o:["ㄎㄜˊ","ㄍㄜˊ","ㄎㄜ"], a:0, e:"貝殼的「殼」念ㄎㄜˊ。"},
+      {q:"課文裡「波紋」的「紋」，注音是？", o:["ㄨㄣˊ","ㄨㄣ","ㄇㄣˊ"], a:0, e:"波紋的「紋」念ㄨㄣˊ。"},
+      {q:"課文裡「採收」的「採」，注音是？", o:["ㄘㄞˇ","ㄘㄞ","ㄔㄞˇ"], a:0, e:"採收的「採」念ㄘㄞˇ。"},
+      {q:"課文裡「瓜苗」的「苗」，注音是？", o:["ㄇㄧㄠˊ","ㄇㄧㄠ","ㄋㄧㄠˊ"], a:0, e:"瓜苗的「苗」念ㄇㄧㄠˊ。"},
+      {q:"課文裡「肩膀」的「肩」，注音是？", o:["ㄐㄧㄢ","ㄐㄧㄢˋ","ㄑㄧㄢ"], a:0, e:"肩膀的「肩」念ㄐㄧㄢ。"},
+      {q:"課文裡「埋」進土裡的「埋」，注音是？", o:["ㄇㄞˊ","ㄇㄞ","ㄌㄧˊ"], a:0, e:"埋進土裡的「埋」念ㄇㄞˊ。"}
+    ],
+    adv:[
+      {q:"「長大」的「長」念？", o:["ㄓㄤˇ","ㄔㄤˊ"], a:0, e:"長大的長念ㄓㄤˇ。"},
+      {q:"「長頭髮」的「長」念？", o:["ㄔㄤˊ","ㄓㄤˇ"], a:0, e:"很長的長念ㄔㄤˊ。"},
+      {q:"「還書」的「還」念？", o:["ㄏㄨㄢˊ","ㄏㄞˊ"], a:0, e:"還東西念ㄏㄨㄢˊ。"},
+      {q:"「還要」的「還」念？", o:["ㄏㄞˊ","ㄏㄨㄢˊ"], a:0, e:"還要、還有念ㄏㄞˊ。"},
+      {q:"「銀行」的「行」念？", o:["ㄏㄤˊ","ㄒㄧㄥˊ"], a:0, e:"銀行的「行」念ㄏㄤˊ；走路、行人念ㄒㄧㄥˊ。"},
+      {q:"「漂亮」的「漂」念？", o:["ㄆㄧㄠˋ","ㄆㄧㄠ"], a:0, e:"漂亮的漂念ㄆㄧㄠˋ。"}
+    ],
+    chal:[
+      {q:"下面哪個「分」念得不一樣？", o:["分數","分開","分工"], a:0, e:"分數念ㄈㄣˋ，其他念ㄈㄣ。"},
+      {q:"「幾乎」的「幾」念？", o:["ㄐㄧ","ㄐㄧˇ"], a:0, e:"幾乎的幾念ㄐㄧ。"},
+      {q:"「睡覺」的「覺」念？", o:["ㄐㄧㄠˋ","ㄐㄩㄝˊ"], a:0, e:"睡覺念ㄐㄧㄠˋ。"},
+      {q:"「ㄒㄧㄡ ㄒㄧ」是哪個語詞？", o:["休息","休假","呼吸"], a:0, e:"ㄒㄧㄡ ㄒㄧ＝休息。"},
+      {q:"「ㄍㄠˋ ㄙㄨˋ」是哪個語詞？", o:["告訴","告別","報告"], a:0, e:"ㄍㄠˋ ㄙㄨˋ＝告訴。"},
+      {q:"「ㄒㄧㄠˋ ㄩㄢˊ」是哪個語詞？", o:["校園","公園","樂園"], a:0, e:"ㄒㄧㄠˋ ㄩㄢˊ＝校園。"}
+    ]
+  }},
+  /* ---------- 部首與筆畫 ---------- */
+  {id:"radical", name:"部首與筆畫", emoji:"🈳", levels:{
+    basic:[
+      {q:"「花」的部首是？", o:["艸（草字頭）","化","木"], a:0, e:"花、草、菜都是草字頭。"},
+      {q:"「江」的部首是？", o:["水（氵）","工","二"], a:0, e:"和水有關用三點水。"},
+      {q:"「手」的部首是？", o:["手","毛","一"], a:0, e:"手自己就是部首。"},
+      {q:"「口」有幾畫？", o:["3畫","2畫","4畫"], a:0, e:"口是3畫。"},
+      {q:"「木」的部首是？", o:["木","十","人"], a:0, e:"木自己就是部首。"},
+      {q:"「日」有幾畫？", o:["4畫","3畫","5畫"], a:0, e:"日是4畫。"}
+    ],
+    adv:[
+      {q:"「愛」的部首是？", o:["心","爪","友"], a:0, e:"愛的部首是「心」。"},
+      {q:"「作」的部首是？", o:["人（亻）","乍","二"], a:0, e:"作的部首是單人旁。"},
+      {q:"「採」的部首是？", o:["手（扌）","木","采"], a:0, e:"採的部首是提手旁。"},
+      {q:"「告」的部首是？", o:["口","牛","土"], a:0, e:"告的部首是「口」。"},
+      {q:"「再」有幾畫？", o:["6畫","5畫","7畫"], a:0, e:"再是6畫。"},
+      {q:"「世」有幾畫？", o:["5畫","4畫","6畫"], a:0, e:"世是5畫。"}
+    ],
+    chal:[
+      {q:"「界」和下面哪個字部首一樣？", o:["當","分","井"], a:0, e:"界、當都是「田」部。"},
+      {q:"「吃」有幾畫？", o:["6畫","5畫","7畫"], a:0, e:"吃是6畫。"},
+      {q:"「學」有幾畫？", o:["16畫","14畫","12畫"], a:0, e:"學是16畫。"},
+      {q:"下面哪個字「自己就是部首」？", o:["見","半","東"], a:0, e:"見自己就是部首。"},
+      {q:"「樣」有幾畫？", o:["15畫","14畫","13畫"], a:0, e:"樣是15畫。"},
+      {q:"「裝」的部首是？", o:["衣","壯","士"], a:0, e:"裝的部首是「衣」。"}
+    ]
+  }},
+  /* ---------- 選詞填空 ---------- */
+  {id:"cloze", name:"選詞填空", emoji:"📝", levels:{
+    basic:[
+      {q:"妹妹才兩歲，（　）說幾個簡單的詞。", o:["只會","只有","只是"], a:0, e:"能力上「只會」說幾個詞。"},
+      {q:"教室裡（　）他留下來幫忙。", o:["只有","只會","只是"], a:0, e:"只有他一個人，用「只有」。"},
+      {q:"這件衣服很好看，（　）有點貴。", o:["只是","只有","只會"], a:0, e:"「只是」表示美中不足。"},
+      {q:"美美唱了歌，（　）表演跳舞。", o:["還要","還好","還是"], a:0, e:"又做一件事用「還要」。"},
+      {q:"爸爸看食譜，（　）開始動手做。", o:["然後","可是","只是"], a:0, e:"先看再做，用「然後」。"},
+      {q:"弟弟還小，（　）做簡單的家事。", o:["只會","只有","然後"], a:0, e:"能力有限，用「只會」。"}
+    ],
+    adv:[
+      {q:"我（　）想提醒你，你卻以為我在罵你。", o:["只是","只會","只有"], a:0, e:"「只是」表示本意單純。"},
+      {q:"妹妹喜歡跟我（　）秘密。", o:["分享","感謝","當成"], a:0, e:"把秘密說出來是「分享」。"},
+      {q:"（　）導護志工守護我們上下學安全。", o:["感謝","分享","當成"], a:0, e:"表達謝意用「感謝」。"},
+      {q:"經過（　）的討論，終於決定了。", o:["很久","世界","感謝"], a:0, e:"花了很多時間用「很久」。"},
+      {q:"我把玩偶（　）我的家人。", o:["當成","分享","感謝"], a:0, e:"看作家人用「當成」。"},
+      {q:"這是（　）上有名的觀光景點。", o:["世界","很久","當成"], a:0, e:"全世界有名，用「世界」。"}
+    ],
+    chal:[
+      {q:"哪兩個語詞「意思相近」？", o:["喜歡／喜愛","很久／不久","長大／長度"], a:0, e:"喜歡和喜愛意思最接近。"},
+      {q:"「井底之蛙」用來比喻什麼樣的人？", o:["見識淺又自大","熱心助人","聰明厲害"], a:0, e:"只看到井口，比喻見識淺。"},
+      {q:"「畫蛇添足」是什麼意思？", o:["多此一舉","畫得很好","很有創意"], a:0, e:"多做了不必要的事。"},
+      {q:"「弟弟才兩歲，（　）走幾步路。」", o:["只會","還要","然後"], a:0, e:"能力有限用「只會」。"},
+      {q:"哪個語詞和「高興」意思相近？", o:["開心","難過","生氣"], a:0, e:"開心＝高興。"},
+      {q:"「狂風（　）的吹」最適合填？", o:["呼呼","嘩啦","叮咚"], a:0, e:"風聲是「呼呼」。"}
+    ]
+  }},
+  /* ---------- 相反詞 ---------- */
+  {id:"antonym", name:"相反詞", emoji:"↔️", levels:{
+    basic:[
+      {q:"「大」的相反是？", o:["小","多","高"], a:0, e:"大↔小。"},
+      {q:"「上」的相反是？", o:["下","左","前"], a:0, e:"上↔下。"},
+      {q:"「多」的相反是？", o:["少","大","長"], a:0, e:"多↔少。"},
+      {q:"「高」的相反是？", o:["矮","胖","短"], a:0, e:"高↔矮。"},
+      {q:"「快」的相反是？", o:["慢","急","忙"], a:0, e:"快↔慢。"},
+      {q:"「前」的相反是？", o:["後","左","上"], a:0, e:"前↔後。"}
+    ],
+    adv:[
+      {q:"「長」的相反是？", o:["短","高","大"], a:0, e:"長↔短。"},
+      {q:"「黑」的相反是？", o:["白","紅","亮"], a:0, e:"黑↔白。"},
+      {q:"「開」的相反是？", o:["關","門","鎖"], a:0, e:"開↔關。"},
+      {q:"「哭」的相反是？", o:["笑","叫","鬧"], a:0, e:"哭↔笑。"},
+      {q:"「胖」的相反是？", o:["瘦","大","圓"], a:0, e:"胖↔瘦。"},
+      {q:"「早」的相反是？", o:["晚","夜","慢"], a:0, e:"早↔晚。"}
+    ],
+    chal:[
+      {q:"「進」的相反是？", o:["出","入","來"], a:0, e:"進↔出。"},
+      {q:"「買」的相反是？", o:["賣","送","還"], a:0, e:"買↔賣。"},
+      {q:"「冷」的相反是？", o:["熱","涼","冰"], a:0, e:"冷↔熱。"},
+      {q:"「左」的相反是？", o:["右","上","中"], a:0, e:"左↔右。"},
+      {q:"「重」的相反是？", o:["輕","大","沉"], a:0, e:"重↔輕。"},
+      {q:"「真」的相反是？", o:["假","實","正"], a:0, e:"真↔假。"}
+    ]
+  }},
+  /* ---------- 閱讀理解 ---------- */
+  {id:"reading", name:"閱讀理解", emoji:"📚", levels:{
+    basic:[
+      {q:"「小明先寫功課，再去公園玩。」小明先做什麼？", o:["寫功課","去公園","睡覺"], a:0, e:"「先寫功課」，所以先寫功課。"},
+      {q:"「小鴨子把池塘裡星星的倒影喝進肚子，以為自己吃了星星。」其實小鴨子喝了什麼？", o:["池水","星星","牛奶"], a:0, e:"喝的是有星星倒影的池水。"},
+      {q:"「井裡的小青蛙以為井口就是整個世界。」青蛙為什麼說大話？", o:["沒見過外面的世界","肚子很大","很聰明"], a:0, e:"沒看過井外，才會說大話。"},
+      {q:"「螞蟻坐在樹葉船上準備過河。」誰要過河？", o:["螞蟻","甲蟲","小魚"], a:0, e:"是螞蟻要過河。"},
+      {q:"「一起分享，快樂不止一半。」這句話的意思是？", o:["分享會更快樂","快樂會變少","不要分享"], a:0, e:"和別人分享，快樂更多。"},
+      {q:"「謝謝您，老師！」這句話是對誰說的？", o:["老師","同學","弟弟"], a:0, e:"是對老師說的。"}
+    ],
+    adv:[
+      {q:"「農夫看到兔子撞樹死掉，就每天守在樹下等兔子，結果田裡長滿雜草。」這故事告訴我們？", o:["要努力工作不能只靠運氣","要耐心等待","要多睡覺"], a:0, e:"守株待兔：不能只想靠運氣。"},
+      {q:"「剛買的冰棒掉了，我忍不住哭了。」這句話是什麼心情？", o:["難過","開心","得意"], a:0, e:"冰棒掉了會難過。"},
+      {q:"「哎呀！那是我最喜歡的氣球！」說這句話時是什麼心情？", o:["著急","得意","開心"], a:0, e:"心愛的東西出事，很著急。"},
+      {q:"「張奶奶每天用心照顧學校的花草。」作者為什麼感謝張奶奶？", o:["照顧學校花草","打掃教室","煮飯"], a:0, e:"因為她照顧花草。"},
+      {q:"「鉛筆盒裡不止兩塊橡皮擦。」橡皮擦可能有幾塊？", o:["三塊","兩塊","一塊"], a:0, e:"「不止兩塊」表示比兩塊多。"},
+      {q:"「甲蟲熱心地幫螞蟻把樹葉船推到水裡。」甲蟲是個怎樣的昆蟲？", o:["熱心助人","驕傲","膽小"], a:0, e:"會幫忙別人，是熱心。"}
+    ],
+    chal:[
+      {q:"卡片寫著「小威：祝你生日快樂！小凱 上」這是什麼卡片？", o:["生日卡片","道歉卡片","感謝卡片"], a:0, e:"祝生日快樂，是生日卡片。"},
+      {q:"卡片寫著「小威：祝你生日快樂！小凱 上」，這張卡片是寫給誰的？", o:["小威","小凱","老師"], a:0, e:"開頭寫「小威：」，是給小威。"},
+      {q:"「祝你生日快樂（　）」括號裡最適合的標點是？", o:["！","？","。"], a:0, e:"祝福、開心用驚嘆號！"},
+      {q:"「小豬和羊互相鼓勵，一起種田。」哪一句敘述是對的？", o:["他們互相鼓勵","他們不理對方","他們吵架"], a:0, e:"文中說他們互相鼓勵。"},
+      {q:"「松鼠把果子送給小果子當新家，小果子很喜歡。」小果子為什麼感謝松鼠？", o:["喜歡松鼠給的新家","松鼠幫忙澆水","松鼠很漂亮"], a:0, e:"因為喜歡那個新家。"},
+      {q:"「這世界連我的肚子都裝不下！」小青蛙說大話，是因為他？", o:["沒看過井外的世界","真的很大","很愛吃"], a:0, e:"見識少才會說大話。"}
+    ]
+  }},
+  /* ---------- 標點符號 ---------- */
+  {id:"punc", name:"標點符號", emoji:"❓", levels:{
+    basic:[
+      {q:"一句話說完，後面要用什麼？", o:["。（句號）","？","！"], a:0, e:"話說完用句號。"},
+      {q:"問問題的句子後面用？", o:["？（問號）","。","，"], a:0, e:"問句用問號。"},
+      {q:"「你好嗎（　）」括號填？", o:["？","。","！"], a:0, e:"問句用問號。"},
+      {q:"很驚訝或很高興時，句末用？", o:["！（驚嘆號）","。","，"], a:0, e:"強烈情緒用驚嘆號。"},
+      {q:"「我喜歡蘋果（　）香蕉和西瓜。」括號填？", o:["、（頓號）","。","？"], a:0, e:"並列東西用頓號。"},
+      {q:"句子中間停頓一下用？", o:["，（逗號）","。","！"], a:0, e:"句中停頓用逗號。"}
+    ],
+    adv:[
+      {q:"「今天天氣真好（　）」最適合填？", o:["！","？","、"], a:0, e:"讚嘆用驚嘆號。"},
+      {q:"「你要去哪裡（　）」填？", o:["？","。","！"], a:0, e:"問句用問號。"},
+      {q:"「我買了筆（　）尺和橡皮擦。」填？", o:["、","。","？"], a:0, e:"並列用頓號。"},
+      {q:"「生日快樂（　）」填？", o:["！","？","。"], a:0, e:"祝福用驚嘆號。"},
+      {q:"「他是誰（　）」填？", o:["？","。","，"], a:0, e:"問句用問號。"},
+      {q:"「小心（　）有車！」填？", o:["！","。","、"], a:0, e:"提醒、緊張用驚嘆號。"}
+    ],
+    chal:[
+      {q:"條列「蘋果、香蕉、西瓜」之間的「、」叫什麼？", o:["頓號","句號","逗號"], a:0, e:"並列詞語之間用頓號。"},
+      {q:"哪一句標點「用對了」？", o:["你好嗎？","你好嗎。","你好嗎、"], a:0, e:"問句要用問號。"},
+      {q:"「我喜歡紅色（　）黃色和藍色（　）」依序填？", o:["、、。","。、？","，、！"], a:0, e:"並列用頓號、句末用句號。"},
+      {q:"「哇（　）好漂亮的花（　）」依序填？", o:["！、！","。、。","？、？"], a:0, e:"驚嘆、讚美都用驚嘆號。"},
+      {q:"媽媽說：「快來吃飯！」句中的「：」叫什麼？", o:["冒號","頓號","問號"], a:0, e:"說話前面用冒號。"},
+      {q:"「你吃飽了嗎（　）」填？", o:["？","！","。"], a:0, e:"問句用問號。"}
+    ]
+  }},
+  {id:"typo", name:"改錯字", emoji:"🔧", hot:true, levels:{
+    basic:[
+      {fix:1, s:"出門前，我先整理好冬西。", bad:"冬", ans:"東", e:"東西的「東」，冬→東。"},
+      {fix:1, s:"在公園玩得滿身大旱。", bad:"旱", ans:"汗", e:"流汗的「汗」，旱→汗。"},
+      {fix:1, s:"考師教我們寫字。", bad:"考", ans:"老", e:"老師的「老」，考→老。"},
+      {fix:1, s:"這一知山羊玩偶。", bad:"知", ans:"隻", e:"一隻的「隻」，知→隻。"},
+      {fix:1, s:"這是妹妹的寶見。", bad:"見", ans:"貝", e:"寶貝的「貝」，見→貝。"}
+    ],
+    adv:[
+      {fix:1, s:"吃太寶會消化不良。", bad:"寶", ans:"飽", e:"吃太飽的「飽」，寶→飽。"},
+      {fix:1, s:"好久不見，我要告速你一件事。", bad:"速", ans:"訴", e:"告訴的「訴」，速→訴。"},
+      {fix:1, s:"有人帶魔術芳塊來玩。", bad:"芳", ans:"方", e:"方塊的「方」，芳→方。"},
+      {fix:1, s:"今天是玩具分響日。", bad:"響", ans:"享", e:"分享的「享」，響→享。"},
+      {fix:1, s:"我向裡空許願。", bad:"裡", ans:"天", e:"向天空的「天」，裡→天。"}
+    ],
+    chal:[
+      {fix:1, s:"我有栩多話想說。", bad:"栩", ans:"許", e:"許多的「許」，栩→許。"},
+      {fix:1, s:"這片影亮的樹葉很美。", bad:"影", ans:"漂", e:"漂亮的「漂」，影→漂。"},
+      {fix:1, s:"媽媽把樹葉理進土裡。", bad:"理", ans:"埋", e:"埋進土裡的「埋」，理→埋。"},
+      {fix:1, s:"徐了上課，老師還要改作業。", bad:"徐", ans:"除", e:"除了的「除」，徐→除。"},
+      {fix:1, s:"老師真幸苦。", bad:"幸", ans:"辛", e:"辛苦的「辛」，幸→辛。"}
+    ]
+  }},
+  {id:"letter", name:"信件・卡片", emoji:"💌", hot:true, levels:{
+    basic:[
+      {q:"看這張卡片，它是寫給誰的？", vis:{type:"letter",to:"小威",lines:["祝你生日快樂！","希望你每天都開開心心。"],from:"小凱",sign:"上"}, o:["小威","小凱","小明"], a:0, e:"開頭寫「小威：」，是給小威。"},
+      {q:"看這張卡片，是誰寫的？", vis:{type:"letter",to:"小威",lines:["祝你生日快樂！","希望你每天都開開心心。"],from:"小凱",sign:"上"}, o:["小凱","小威","老師"], a:0, e:"最後署名「小凱 上」，是小凱寫的。"},
+      {q:"看這張卡片，這是什麼卡片？", vis:{type:"letter",to:"小威",lines:["祝你生日快樂！","希望你每天都開開心心。"],from:"小凱",sign:"上"}, o:["生日卡片","道歉卡片","邀請卡"], a:0, e:"寫「祝你生日快樂」，是生日卡片。"},
+      {q:"看卡片，開頭的「小威：」這個部分叫什麼？", vis:{type:"letter",to:"小威",lines:["祝你生日快樂！","希望你每天都開開心心。"],from:"小凱",sign:"上"}, o:["稱呼","署名","祝福語"], a:0, e:"開頭叫對方的名字，是「稱呼」。"},
+      {q:"看卡片，最後的「小凱　上」這個部分叫什麼？", vis:{type:"letter",to:"小威",lines:["祝你生日快樂！","希望你每天都開開心心。"],from:"小凱",sign:"上"}, o:["署名","稱呼","正文"], a:0, e:"最後寫自己的名字，是「署名」。"},
+      {q:"看卡片，稱呼「小威」後面要用什麼標點？", vis:{type:"letter",to:"小威",lines:["祝你生日快樂！","希望你每天都開開心心。"],from:"小凱",sign:"上"}, o:["：（冒號）","。","？"], a:0, e:"稱呼後面用冒號。"}
+    ],
+    adv:[
+      {q:"看這張卡片，是寫給誰的？", vis:{type:"letter",to:"張奶奶",lines:["謝謝您把學校的花草","照顧得這麼漂亮！"],wish:"祝　身體健康",from:"小明",sign:"敬上"}, o:["張奶奶","小明","老師"], a:0, e:"開頭寫「張奶奶：」。"},
+      {q:"看這張卡片，這是什麼卡片？", vis:{type:"letter",to:"張奶奶",lines:["謝謝您把學校的花草","照顧得這麼漂亮！"],wish:"祝　身體健康",from:"小明",sign:"敬上"}, o:["感謝卡片","生日卡片","道歉卡片"], a:0, e:"寫「謝謝您」，是感謝卡片。"},
+      {q:"看卡片，為什麼要謝謝張奶奶？", vis:{type:"letter",to:"張奶奶",lines:["謝謝您把學校的花草","照顧得這麼漂亮！"],wish:"祝　身體健康",from:"小明",sign:"敬上"}, o:["把學校的花草照顧得很漂亮","送他禮物","幫他寫功課"], a:0, e:"卡片寫她把花草照顧得很漂亮。"},
+      {q:"看卡片，寫給長輩（奶奶），署名用了哪個詞？", vis:{type:"letter",to:"張奶奶",lines:["謝謝您把學校的花草","照顧得這麼漂亮！"],wish:"祝　身體健康",from:"小明",sign:"敬上"}, o:["敬上","收","下"], a:0, e:"給長輩用「敬上」比較有禮貌。"},
+      {q:"看卡片，「祝　身體健康」這種句子叫什麼？", vis:{type:"letter",to:"張奶奶",lines:["謝謝您把學校的花草","照顧得這麼漂亮！"],wish:"祝　身體健康",from:"小明",sign:"敬上"}, o:["祝福語","稱呼","署名"], a:0, e:"信末的祝福，叫「祝福語」。"}
+    ],
+    chal:[
+      {q:"看這張卡片，這封信是誰寫的？", vis:{type:"letter",to:"雯雯阿姨",lines:["每次聽您說的故事，","都好像進入奇妙的世界。","謝謝您！"],wish:"祝　平安健康",from:"洋洋",sign:"敬上"}, o:["洋洋","雯雯阿姨","奶奶"], a:0, e:"署名「洋洋敬上」，是洋洋寫的。"},
+      {q:"看這張卡片，是寫給誰的？", vis:{type:"letter",to:"雯雯阿姨",lines:["每次聽您說的故事，","都好像進入奇妙的世界。","謝謝您！"],wish:"祝　平安健康",from:"洋洋",sign:"敬上"}, o:["雯雯阿姨","洋洋","老師"], a:0, e:"開頭寫「雯雯阿姨：」。"},
+      {q:"看卡片，洋洋為什麼要謝謝雯雯阿姨？", vis:{type:"letter",to:"雯雯阿姨",lines:["每次聽您說的故事，","都好像進入奇妙的世界。","謝謝您！"],wish:"祝　平安健康",from:"洋洋",sign:"敬上"}, o:["阿姨常說故事給他聽","阿姨買玩具給他","阿姨幫他打掃"], a:0, e:"卡片寫阿姨說故事給他聽。"},
+      {q:"一封信的正確順序，哪一個對？", o:["稱呼→正文→祝福語→署名","署名→稱呼→正文","正文→稱呼→署名"], a:0, e:"先稱呼、再寫內容、最後祝福語和署名。"},
+      {q:"要把信寄出去，信封上一定要寫什麼？", o:["收信人的地址和名字","自己的綽號","一句祝福"], a:0, e:"信封要寫收件人的地址和姓名，才寄得到。"},
+      {q:"寫卡片給老師，開頭的稱呼哪一個最適合？", o:["親愛的老師：","親愛的老師。","老師？"], a:0, e:"稱呼用「親愛的老師：」，後面接冒號。"}
+    ]
+  }}
+]},
+
+math:{ label:"數學", emoji:"🔢", units:[
+  /* ---------- 位值 ---------- */
+  {id:"place", name:"位值（十位個位）", emoji:"🔟", levels:{
+    basic:[
+      {q:"「45」的「4」在十位，表示多少？", o:["4個十","4個一","4個百"], a:0, e:"十位的4代表40（4個十）。"},
+      {q:"「67」是由幾個十和幾個一合起來？", o:["6個十7個一","7個十6個一","67個一"], a:0, e:"67＝6個十＋7個一。"},
+      {q:"8個十和3個一合起來是多少？", o:["83","38","830"], a:0, e:"80＋3＝83。"},
+      {q:"「90」裡面有幾個十？", o:["9個十","0個十","90個十"], a:0, e:"90＝9個十。"},
+      {q:"「56」的「6」表示什麼？", o:["6個一","6個十","6個百"], a:0, e:"6在個位，是6個一。"},
+      {q:"「7個十」是多少？", o:["70","7","17"], a:0, e:"7個十＝70。"}
+    ],
+    adv:[
+      {q:"5個十和12個一合起來是多少？", o:["62","52","17"], a:0, e:"50＋12＝62。"},
+      {q:"哪一個數的「8」表示8個十？", o:["81","18","28"], a:0, e:"81的8在十位，是8個十。"},
+      {q:"4個十和15個一合起來是多少？", o:["55","45","19"], a:0, e:"40＋15＝55。"},
+      {q:"一個數十位是6、個位是0，這個數是？", o:["60","6","600"], a:0, e:"十位6、個位0＝60。"},
+      {q:"「100」是幾個十？", o:["10個十","1個十","100個十"], a:0, e:"100＝10個十。"},
+      {q:"6個十和7個一合起來是多少？", o:["67","76","13"], a:0, e:"60＋7＝67。"}
+    ],
+    chal:[
+      {q:"我比70小，個位是5，十位比個位大，我是誰？", o:["65","75","56"], a:0, e:"65：比70小、個位5、十位6>5。"},
+      {q:"我比30大，個位是8，十位比個位少5，我是誰？", o:["38","83","28"], a:0, e:"個位8，十位3（8−5），38比30大。"},
+      {q:"十位數字是2、個位數字是9的數是？", o:["29","92","209"], a:0, e:"十位2、個位9＝29。"},
+      {q:"比50大、比65小，十位加個位等於10，兩數字不一樣，我是？", o:["64","55","46"], a:0, e:"64：6＋4＝10，且50<64<65。"},
+      {q:"哪個數的「6」和「86」的「6」表示一樣多？", o:["16","68","60"], a:0, e:"86的6在個位，16的6也在個位。"},
+      {q:"有4個十和20個一，合起來是？", o:["60","42","24"], a:0, e:"40＋20＝60。"}
+    ]
+  }},
+  /* ---------- 數數與百數表 ---------- */
+  {id:"count", name:"數數與百數表", emoji:"🧮", levels:{
+    basic:[
+      {q:"一串珠子10顆，5串是幾顆？", o:["50","15","5"], a:0, e:"5個10＝50。"},
+      {q:"50再加1顆是幾顆？", o:["51","60","49"], a:0, e:"50＋1＝51。"},
+      {q:"一盒蛋10個，8盒是幾個？", o:["80","18","8"], a:0, e:"8個10＝80。"},
+      {q:"數數看：10、20、30、（　）", o:["40","31","400"], a:0, e:"每次加10，下一個是40。"},
+      {q:"99再加1是多少？", o:["100","90","991"], a:0, e:"99＋1＝100。"},
+      {q:"60再放1串（10個）是幾個？", o:["70","61","50"], a:0, e:"60＋10＝70。"}
+    ],
+    adv:[
+      {q:"7盒餅乾每盒10片，再加6片，共幾片？", o:["76","16","70"], a:0, e:"70＋6＝76。"},
+      {q:"8串香蕉每串10根，吃掉1串剩幾根？", o:["70","80","79"], a:0, e:"80−10＝70。"},
+      {q:"6包每包10個，再加1包是幾個？", o:["70","61","60"], a:0, e:"60＋10＝70。"},
+      {q:"百數表中，58的下面一格（加10）是多少？", o:["68","59","48"], a:0, e:"下一格＝58＋10＝68。"},
+      {q:"百數表中，35的右邊一格是多少？", o:["36","45","34"], a:0, e:"右邊一格＝35＋1＝36。"},
+      {q:"4條（每條10）和12個一，合起來是？", o:["52","42","412"], a:0, e:"40＋12＝52。"}
+    ],
+    chal:[
+      {q:"8串香蕉（80根），吃掉1串再吃1根，剩幾根？", o:["69","70","71"], a:0, e:"80−10−1＝69。"},
+      {q:"找規律：95、85、（　）、（　）…第四個數是多少？", o:["65","75","55"], a:0, e:"95、85、75、65，第四個是65。"},
+      {q:"百數表：13往下兩格（先＋10再＋10）是多少？", o:["33","23","43"], a:0, e:"13→23→33。"},
+      {q:"百數表：68、69、70在第一列，70正下方第三列同欄是多少？", o:["90","88","80"], a:0, e:"70＋10＋10＝90。"},
+      {q:"找規律：72、74、76、（　）括號裡是多少？", o:["78","77","80"], a:0, e:"76＋2＝78。"},
+      {q:"1串10顆，6串又3顆是幾顆？", o:["63","33","90"], a:0, e:"60＋3＝63。"}
+    ]
+  }},
+  /* ---------- 比大小 ---------- */
+  {id:"compare", name:"比大小", emoji:"⚖️", levels:{
+    basic:[
+      {q:"73和62哪個大？", o:["73","62"], a:0, e:"73比62大。"},
+      {q:"90和89哪個大？", o:["90","89"], a:0, e:"90比89大。"},
+      {q:"哪個數最大？", o:["82","71","68"], a:0, e:"82最大。"},
+      {q:"哪個數最小？", o:["68","71","82"], a:0, e:"68最小。"},
+      {q:"45和54哪個大？", o:["54","45"], a:0, e:"54比45大。"},
+      {q:"100和99哪個大？", o:["100","99"], a:0, e:"100比99大。"}
+    ],
+    adv:[
+      {q:"從大到小排：88、49、100、70，最大的是？", o:["100","88","49"], a:0, e:"100最大。"},
+      {q:"三明治：招牌85、鮪魚63、火腿57、蔬菜87，最多的是？", o:["蔬菜87","招牌85","火腿57"], a:0, e:"87最多。"},
+      {q:"十位是8、比83大又比89小，可能是？", o:["85","82","90"], a:0, e:"85在83和89中間。"},
+      {q:"哪個數比75大？", o:["78","72","57"], a:0, e:"78比75大。"},
+      {q:"哪個數介於60和70中間？", o:["65","75","55"], a:0, e:"65在60和70之間。"},
+      {q:"由小到大排：34、43、40，最小的是？", o:["34","43","40"], a:0, e:"34最小。"}
+    ],
+    chal:[
+      {q:"比58大、比62小的數，下面哪個符合？", o:["60","57","63"], a:0, e:"60在58和62之間。"},
+      {q:"四個數96、69、90、9，第二大是？", o:["90","96","69"], a:0, e:"最大96，第二大90。"},
+      {q:"用2和7排成兩位數，最大是？", o:["72","27","77"], a:0, e:"大數字放十位：72。"},
+      {q:"哪個錢比較多：42元 還是 28元？", o:["42元","28元"], a:0, e:"42比28多。"},
+      {q:"82、71、68裡，最大和最小相差多少？", o:["14","11","3"], a:0, e:"82−68＝14。"},
+      {q:"89、98、79裡，哪個最接近100？", o:["98","89","79"], a:0, e:"98離100只差2，最接近。"}
+    ]
+  }},
+  /* ---------- 前後數與數列 ---------- */
+  {id:"seq", name:"前後數與數列", emoji:"➡️", levels:{
+    basic:[
+      {q:"99的前一個數是？", o:["98","100","90"], a:0, e:"99前面是98。"},
+      {q:"50的後一個數是？", o:["51","49","60"], a:0, e:"50後面是51。"},
+      {q:"數列：10、20、30、（　）", o:["40","31","35"], a:0, e:"每次加10。"},
+      {q:"79的後一個數是？", o:["80","78","89"], a:0, e:"79後面是80。"},
+      {q:"數列：2、4、6、（　）", o:["8","7","10"], a:0, e:"每次加2。"},
+      {q:"60的前一個數是？", o:["59","61","50"], a:0, e:"60前面是59。"}
+    ],
+    adv:[
+      {q:"95、85、（　）、65，中間是？", o:["75","90","80"], a:0, e:"每次減10：75。"},
+      {q:"找規律：25、35、45、（　）括號裡是多少？", o:["55","46","50"], a:0, e:"45＋10＝55。"},
+      {q:"找規律：74、64、（　）、（　）第三個數是多少？", o:["54","84","63"], a:0, e:"74、64、54…第三個54。"},
+      {q:"數列：5、10、15、（　）", o:["20","16","25"], a:0, e:"每次加5。"},
+      {q:"87、77、67、（　）", o:["57","66","77"], a:0, e:"每次減10：57。"},
+      {q:"找規律：70、72、74、（　）括號裡是多少？", o:["76","75","80"], a:0, e:"74＋2＝76。"}
+    ],
+    chal:[
+      {q:"找規律：（　）、77、67、（　）、47　第一個（　）是多少？", o:["87","67","57"], a:0, e:"77前面是87。"},
+      {q:"找規律：25、30、35、（　）括號裡是多少？", o:["40","36","45"], a:0, e:"35＋5＝40。"},
+      {q:"找規律：99、97、95、（　）括號裡是多少？", o:["93","94","90"], a:0, e:"95−2＝93。"},
+      {q:"三天一數，從1開始：1、4、7、（　）", o:["10","8","11"], a:0, e:"每次加3：7＋3＝10。"},
+      {q:"50、55、60、（　）、（　），第五個數是？", o:["70","65","75"], a:0, e:"50、55、60、65、70。"},
+      {q:"找規律：88、86、84、（　）括號裡是多少？", o:["82","83","80"], a:0, e:"84−2＝82。"}
+    ]
+  }},
+  /* ---------- 加法 ---------- */
+  {id:"add", name:"二位數加法", emoji:"➕", levels:{
+    basic:[
+      {q:"16 ＋ 21 ＝ ？", o:["37","36","47"], a:0, e:"16＋21＝37。"},
+      {q:"30 ＋ 25 ＝ ？", o:["55","53","520"], a:0, e:"30＋25＝55。"},
+      {q:"42 ＋ 7 ＝ ？", o:["49","48","112"], a:0, e:"42＋7＝49。"},
+      {q:"50 ＋ 30 ＝ ？", o:["80","53","20"], a:0, e:"50＋30＝80。"},
+      {q:"34 ＋ 5 ＝ ？", o:["39","84","30"], a:0, e:"34＋5＝39。"},
+      {q:"20 ＋ 40 ＝ ？", o:["60","24","200"], a:0, e:"20＋40＝60。"}
+    ],
+    adv:[
+      {q:"38 ＋ 7 ＝ ？", o:["45","44","315"], a:0, e:"38＋7＝45（要進位）。"},
+      {q:"46 ＋ 8 ＝ ？", o:["54","53","128"], a:0, e:"46＋8＝54。"},
+      {q:"34 ＋ 19 ＝ ？", o:["53","43","55"], a:0, e:"34＋19＝53。"},
+      {q:"73 ＋ 9 ＝ ？", o:["82","72","712"], a:0, e:"73＋9＝82。"},
+      {q:"28 ＋ 15 ＝ ？", o:["43","33","313"], a:0, e:"28＋15＝43。"},
+      {q:"57 ＋ 6 ＝ ？", o:["63","53","513"], a:0, e:"57＋6＝63。"}
+    ],
+    chal:[
+      {q:"24 ＋ 25 ＋ 10 ＝ ？", o:["59","49","60"], a:0, e:"24＋25＝49，49＋10＝59。"},
+      {q:"8 ＋ 34 ＋ 6 ＝ ？", o:["48","38","40"], a:0, e:"8＋34＝42，42＋6＝48。"},
+      {q:"63 ＋ 25 ＝ ？", o:["88","78","98"], a:0, e:"63＋25＝88。"},
+      {q:"哪個算式的答案是 50？", o:["25＋25","20＋20","40＋20"], a:0, e:"25＋25＝50。"},
+      {q:"49 ＋ （　）＝ 50，括號是？", o:["1","2","11"], a:0, e:"49＋1＝50。"},
+      {q:"35 ＋ 48 ＝ ？", o:["83","73","93"], a:0, e:"35＋48＝83。"}
+    ]
+  }},
+  /* ---------- 減法 ---------- */
+  {id:"sub", name:"二位數減法", emoji:"➖", levels:{
+    basic:[
+      {q:"77 − 37 ＝ ？", o:["40","30","114"], a:0, e:"77−37＝40。"},
+      {q:"56 − 4 ＝ ？", o:["52","60","50"], a:0, e:"56−4＝52。"},
+      {q:"80 − 30 ＝ ？", o:["50","110","53"], a:0, e:"80−30＝50。"},
+      {q:"48 − 8 ＝ ？", o:["40","56","48"], a:0, e:"48−8＝40。"},
+      {q:"39 − 9 ＝ ？", o:["30","48","33"], a:0, e:"39−9＝30。"},
+      {q:"60 − 20 ＝ ？", o:["40","80","62"], a:0, e:"60−20＝40。"}
+    ],
+    adv:[
+      {q:"41 − 9 ＝ ？", o:["32","38","50"], a:0, e:"41−9＝32（要退位）。"},
+      {q:"60 − 4 ＝ ？", o:["56","64","46"], a:0, e:"60−4＝56。"},
+      {q:"33 − 8 ＝ ？", o:["25","35","41"], a:0, e:"33−8＝25。"},
+      {q:"75 − 37 ＝ ？", o:["38","42","48"], a:0, e:"75−37＝38。"},
+      {q:"52 − 6 ＝ ？", o:["46","56","44"], a:0, e:"52−6＝46。"},
+      {q:"83 − 6 ＝ ？", o:["77","87","73"], a:0, e:"83−6＝77。"}
+    ],
+    chal:[
+      {q:"75 − 40 − 5 ＝ ？", o:["30","35","40"], a:0, e:"75−40＝35，35−5＝30。"},
+      {q:"64 − 23 ＝ ？", o:["41","47","87"], a:0, e:"64−23＝41。"},
+      {q:"（　）− 9 ＝ 32，括號是？", o:["41","23","31"], a:0, e:"41−9＝32。"},
+      {q:"100 − 30 ＝ ？", o:["70","30","130"], a:0, e:"100−30＝70。"},
+      {q:"86 − 15 ＝ ？", o:["71","61","99"], a:0, e:"86−15＝71。"},
+      {q:"42 − 7 − 5 ＝ ？", o:["30","35","40"], a:0, e:"42−7＝35，35−5＝30。"}
+    ]
+  }},
+  /* ---------- 應用題 ---------- */
+  {id:"word", name:"加減應用題", emoji:"📋", levels:{
+    basic:[
+      {q:"搭公車8元，搭捷運45元，一共花多少元？", o:["53元","37元","48元"], a:0, e:"8＋45＝53。"},
+      {q:"買32元飯糰和25元果汁，一共多少元？", o:["57元","7元","52元"], a:0, e:"32＋25＝57。"},
+      {q:"走廊原有45人，9人回教室，還剩幾人？", o:["36人","54人","45人"], a:0, e:"45−9＝36。"},
+      {q:"多多有18本書，媽媽再買6本，共幾本？", o:["24本","12本","18本"], a:0, e:"18＋6＝24。"},
+      {q:"一箱24瓶飲料，2箱共幾瓶？", o:["48瓶","26瓶","22瓶"], a:0, e:"24＋24＝48。"},
+      {q:"圖書館60人，男生8人，女生幾人？", o:["52人","68人","8人"], a:0, e:"60−8＝52。"}
+    ],
+    adv:[
+      {q:"紅筆32枝，藍筆12枝，紅筆比藍筆多幾枝？", o:["20枝","44枝","12枝"], a:0, e:"32−12＝20。"},
+      {q:"媽媽做了23個麵包，還要做幾個才有64個？", o:["41個","87個","40個"], a:0, e:"64−23＝41。"},
+      {q:"振廷花86元，比絢予多花15元，絢予花多少元？", o:["71元","101元","15元"], a:0, e:"86−15＝71。"},
+      {q:"架上8瓶，又放上34瓶，現在有幾瓶？", o:["42瓶","26瓶","38瓶"], a:0, e:"8＋34＝42。"},
+      {q:"賣了61個雞腿便當和9個排骨便當，共幾個？", o:["70個","52個","61個"], a:0, e:"61＋9＝70。"},
+      {q:"鐵杉7棵、松樹42棵，鐵杉比松樹少幾棵？", o:["35棵","49棵","7棵"], a:0, e:"42−7＝35。"}
+    ],
+    chal:[
+      {q:"這個月賣24臺電視，上個月賣25臺，兩個月共幾臺？", o:["49臺","1臺","40臺"], a:0, e:"24＋25＝49。"},
+      {q:"紅積木75個、綠積木33個，紅比綠多幾個？", o:["42個","108個","33個"], a:0, e:"75−33＝42。"},
+      {q:"凱安35元，偉傑比凱安多12元，偉傑有多少元？", o:["47元","23元","12元"], a:0, e:"35＋12＝47。"},
+      {q:"25人比賽，14個是女生，男生有幾人？", o:["11人","39人","14人"], a:0, e:"25−14＝11。"},
+      {q:"領了30個餐盒，剩6個沒吃完，幾人吃完？", o:["24人","36人","6人"], a:0, e:"30−6＝24。"},
+      {q:"花店有86朵花，賣掉54朵，還剩幾朵？", o:["32朵","140朵","54朵"], a:0, e:"86−54＝32。"}
+    ]
+  }},
+  /* ---------- 錢幣 ---------- */
+  {id:"money", name:"錢幣（元）", emoji:"💰", levels:{
+    basic:[
+      {q:"1張100元可以換幾個50元？", o:["2個","5個","10個"], a:0, e:"100÷50＝2。"},
+      {q:"1張100元可以換幾個10元？", o:["10個","5個","2個"], a:0, e:"100÷10＝10。"},
+      {q:"3個10元和2個5元，一共多少？", o:["40元","35元","32元"], a:0, e:"30＋10＝40。"},
+      {q:"1個50元和1個10元，一共多少？", o:["60元","51元","15元"], a:0, e:"50＋10＝60。"},
+      {q:"5個10元是多少？", o:["50元","15元","5元"], a:0, e:"5個10＝50。"},
+      {q:"2個50元是多少？", o:["100元","52元","150元"], a:0, e:"50＋50＝100。"}
+    ],
+    adv:[
+      {q:"買58元的鉛筆盒，最少要付幾個10元才夠？", o:["6個","5個","58個"], a:0, e:"6個10＝60≥58，5個只有50不夠。"},
+      {q:"37元的紅豆湯用10元付，最少要幾個？", o:["4個","3個","7個"], a:0, e:"4個10＝40≥37。"},
+      {q:"50＋10＋10＋5＋1＋1＋1＋1 是幾元？", o:["79元","77元","80元"], a:0, e:"50＋20＋5＋4＝79。"},
+      {q:"買40元玩具，已付3個10元，還要幾個5元湊滿？", o:["2個","1個","4個"], a:0, e:"還差10元＝2個5元。"},
+      {q:"買35元襪子，有6個10元，最少付幾個10元？", o:["4個","3個","6個"], a:0, e:"4個10＝40≥35。"},
+      {q:"10＋10＋10＋5＋5＋5＋1＋1 是幾元？", o:["47元","45元","50元"], a:0, e:"30＋15＋2＝47。"}
+    ],
+    chal:[
+      {q:"75元的檸檬塔要剛好付，用幾個10和幾個1？", o:["7個10和5個1","5個10和7個1","7個10和7個1"], a:0, e:"70＋5＝75。"},
+      {q:"羽婷有3個10元，買89元餐點，爸爸最少再給幾個10元才夠？", o:["6個","5個","9個"], a:0, e:"30＋60＝90≥89，5個只到80不夠。"},
+      {q:"妹妹買26元卡片，付3個10元，老闆找回幾元？", o:["4元","6元","3元"], a:0, e:"30−26＝4。"},
+      {q:"詩芸：2個10、5個5、2個1；子宸：1個50、1個10、1個5、4個1，誰錢多？", o:["子宸","詩芸","一樣多"], a:0, e:"詩芸47元，子宸69元。"},
+      {q:"用2個錢幣付55元，要怎麼付？", o:["50元＋5元","50元＋10元","10元＋10元"], a:0, e:"50＋5＝55，剛好兩個。"},
+      {q:"買30元布丁，只用5元硬幣付，要幾個？", o:["6個","5個","3個"], a:0, e:"30÷5＝6。"}
+    ]
+  }},
+  /* ---------- 時間與日曆 ---------- */
+  {id:"cal", name:"時間與日曆", emoji:"📅", levels:{
+    basic:[
+      {q:"今天7月5日，昨天是幾日？", o:["7月4日","7月6日","7月5日"], a:0, e:"昨天＝今天前一天＝4日。"},
+      {q:"今天7月5日，明天是幾日？", o:["7月6日","7月4日","7月7日"], a:0, e:"明天＝今天後一天＝6日。"},
+      {q:"一個星期有幾天？", o:["7天","5天","10天"], a:0, e:"一週7天。"},
+      {q:"一年有幾個月？", o:["12個月","10個月","7個月"], a:0, e:"一年12個月。"},
+      {q:"星期日的後一天是星期幾？", o:["星期一","星期六","星期日"], a:0, e:"日的下一天是星期一。"},
+      {q:"明天是12月3日，昨天是幾日？", o:["12月1日","12月2日","12月4日"], a:0, e:"明天3日→今天2日→昨天1日。"}
+    ],
+    adv:[
+      {q:"7月1日是星期二，7月8日是星期幾？", o:["星期二","星期三","星期一"], a:0, e:"過7天就是同一個星期，還是星期二。"},
+      {q:"8月1日星期四，8月8日星期幾？", o:["星期四","星期五","星期三"], a:0, e:"過7天，還是星期四。"},
+      {q:"看月曆，這個月有幾天是星期三？（自己在月曆上找找看）", vis:{type:"calendar",month:7,first:2,days:31}, o:["5天","4天","6天"], a:0, e:"星期三那一欄是2、9、16、23、30，共5天。"},
+      {q:"看月曆，這個月第三個星期五是幾日？（自己在月曆上找找看）", vis:{type:"calendar",month:7,first:2,days:31}, o:["18日","11日","25日"], a:0, e:"星期五是4、11、18、25，第三個是18日。"},
+      {q:"昨天是8月20日星期二，今天是幾日星期幾？", o:["8月21日星期三","8月19日星期一","8月22日星期四"], a:0, e:"今天＝昨天後一天＝21日星期三。"},
+      {q:"生日：爸爸7/2、媽媽11/18、哥哥4/5、小澐1/2，誰最先過生日？", o:["小澐","哥哥","爸爸"], a:0, e:"1月2日最早。"}
+    ],
+    chal:[
+      {q:"大東1月20日生日，阿龍12月20日生日，今年誰的生日先到？", o:["大東","阿龍","一樣"], a:0, e:"1月比12月早，大東先。"},
+      {q:"今天6月17日，誰的生日「已經過了」？（安安3/9、平平8/21、樂樂11/30）", o:["安安","平平","樂樂"], a:0, e:"3月9日在6月17日之前。"},
+      {q:"生日先後：小花3/30、妹妹10/16、爸爸10/25、媽媽12/16，第二個過生日的是？", o:["妹妹","小花","爸爸"], a:0, e:"小花最早，妹妹10/16第二。"},
+      {q:"7月1日是星期二，7月第一個星期三是幾日？", o:["7月2日","7月1日","7月3日"], a:0, e:"星期二的隔天就是星期三＝2日。"},
+      {q:"看月曆，8月31日是星期幾？（自己在月曆上找找看）", vis:{type:"calendar",month:8,first:5,days:31}, o:["星期日","星期六","星期五"], a:0, e:"在月曆上找到31，往上看那一欄是星期日。"},
+      {q:"明天是12月23日星期二，今天是幾月幾日星期幾？", o:["12月22日星期一","12月24日星期三","12月22日星期二"], a:0, e:"今天＝明天前一天＝22日星期一。"}
+    ]
+  }},
+  {id:"len", name:"長度（有多長）", emoji:"📏", levels:{
+    basic:[
+      {q:"看圖，這枝鉛筆有幾個積木長？", vis:{type:"measure",items:[{obj:"✏️鉛筆",kind:"pencil",unit:"🟦",n:5}]}, o:["5個","4個","6個"], a:0, e:"鉛筆下面對齊5個積木，所以是5個積木長。"},
+      {q:"看圖，哪一枝比較長？", vis:{type:"measure",items:[{obj:"✏️鉛筆",kind:"pencil",unit:"🟦",n:6},{obj:"🖍️蠟筆",kind:"crayon",unit:"🟦",n:3,color:"#7ed957"}]}, o:["鉛筆","蠟筆","一樣長"], a:0, e:"鉛筆6格、蠟筆3格，鉛筆比較長。"},
+      {q:"看圖，這條繩子有幾個迴紋針長？", vis:{type:"measure",items:[{obj:"🪢繩子",kind:"rope",unit:"📎",n:7}]}, o:["7個","6個","8個"], a:0, e:"繩子下面對齊7個迴紋針，所以是7個迴紋針長。"},
+      {q:"看圖，哪一條比較短？", vis:{type:"measure",items:[{obj:"🎀緞帶",kind:"ribbon",unit:"🟩",n:8,color:"#ff8fab"},{obj:"🪢繩子",kind:"rope",unit:"🟩",n:6}]}, o:["繩子","緞帶","一樣長"], a:0, e:"繩子只有6格，比緞帶8格短。"},
+      {q:"看圖，這枝蠟筆有幾個方格長？", vis:{type:"measure",items:[{obj:"🖍️蠟筆",kind:"crayon",unit:"🟧",n:4,color:"#7ed957"}]}, o:["4個","5個","3個"], a:0, e:"蠟筆下面對齊4個方格，所以是4個方格長。"},
+      {q:"看圖，哪一個最長？", vis:{type:"measure",items:[{obj:"✏️鉛筆",kind:"pencil",unit:"🟥",n:6},{obj:"🥄湯匙",kind:"spoon",unit:"🟥",n:4},{obj:"🥤吸管",kind:"straw",unit:"🟥",n:8}]}, o:["吸管","鉛筆","湯匙"], a:0, e:"吸管8格最長。"}
+    ],
+    adv:[
+      {q:"看圖，紅緞帶比藍緞帶長幾個迴紋針？", vis:{type:"measure",items:[{obj:"🎀紅緞帶",kind:"ribbon",unit:"📎",n:6,color:"#ff6b8a"},{obj:"🎀藍緞帶",kind:"ribbon",unit:"📎",n:4,color:"#5ec5e6"}]}, o:["2個","10個","4個"], a:0, e:"6−4＝2個。"},
+      {q:"看圖，繩子原本5個積木長，再接上3個積木長，一共幾個積木長？", vis:{type:"measure",items:[{obj:"🪢原本",kind:"rope",unit:"🟦",n:5},{obj:"➕接上",kind:"ribbon",unit:"🟩",n:3,color:"#7ed957"}]}, o:["8個","2個","5個"], a:0, e:"5＋3＝8個。"},
+      {q:"看圖，桌子比椅子長幾個手掌？", vis:{type:"measure",items:[{obj:"🪑桌子",kind:"table",unit:"✋",n:10},{obj:"🪑椅子",kind:"bar",unit:"✋",n:6,color:"#ffd23f"}]}, o:["4個","16個","6個"], a:0, e:"10−6＝4個。"},
+      {q:"看圖，蠟筆有4個方格長，色筆比蠟筆長2個方格，色筆幾個方格長？", vis:{type:"measure",items:[{obj:"🖍️蠟筆",kind:"crayon",unit:"🟧",n:4,color:"#7ed957"}],note:"色筆比蠟筆長2格"}, o:["6個","2個","8個"], a:0, e:"4＋2＝6個。"},
+      {q:"看圖，緞帶原本9個迴紋針長，剪掉3個，剩幾個迴紋針長？", vis:{type:"measure",items:[{obj:"🎀緞帶",kind:"ribbon",unit:"📎",n:9,color:"#ff8fab"}],note:"剪掉3個迴紋針的長度"}, o:["6個","12個","3個"], a:0, e:"9−3＝6個。"},
+      {q:"看圖，三條線最長和最短差幾格？", vis:{type:"measure",items:[{obj:"A線",kind:"ribbon",unit:"🟥",n:5,color:"#ff8fab"},{obj:"B線",kind:"ribbon",unit:"🟦",n:8,color:"#5ec5e6"},{obj:"C線",kind:"ribbon",unit:"🟩",n:6,color:"#7ed957"}]}, o:["3個","2個","14個"], a:0, e:"最長B8、最短A5，8−5＝3個。"}
+    ],
+    chal:[
+      {q:"看圖，用一樣的迴紋針量，最長的是哪一個？", vis:{type:"measure",items:[{obj:"✏️鉛筆",kind:"pencil",unit:"📎",n:8},{obj:"🖍️蠟筆",kind:"crayon",unit:"📎",n:5,color:"#7ed957"},{obj:"🥤吸管",kind:"straw",unit:"📎",n:6}]}, o:["鉛筆","吸管","蠟筆"], a:0, e:"鉛筆8個最長。"},
+      {q:"看圖，桌子比書本長幾個手掌？", vis:{type:"measure",items:[{obj:"🪑桌子",kind:"table",unit:"✋",n:12},{obj:"📕書本",kind:"book",unit:"✋",n:5,color:"#ff8fab"}]}, o:["7個","17個","5個"], a:0, e:"12−5＝7個。"},
+      {q:"看圖，繩子原本7個積木長，又接上5個，再剪掉2個，現在幾個積木長？", vis:{type:"measure",items:[{obj:"🪢原本",kind:"rope",unit:"🟦",n:7},{obj:"➕接上",kind:"ribbon",unit:"🟩",n:5,color:"#7ed957"}],note:"接好以後，再剪掉2個"}, o:["10個","14個","12個"], a:0, e:"7＋5＝12，12−2＝10個。"},
+      {q:"用「幾個」比長短時，為什麼要用一樣大的東西來量？", o:["東西不一樣大，比起來不公平","因為比較好玩","沒有原因"], a:0, e:"單位一樣大，量出來比較才公平、準確。"},
+      {q:"看圖，小華的腳9個迴紋針長，姊姊的腳比小華長2個，姊姊的腳幾個迴紋針長？", vis:{type:"measure",items:[{obj:"🦶小華",kind:"bar",unit:"📎",n:9,color:"#f4a3b5"}],note:"姊姊的腳比小華長2個"}, o:["11個","7個","9個"], a:0, e:"9＋2＝11個。"},
+      {q:"看圖，一張紙長10個方格，對折以後長幾個方格？", vis:{type:"measure",items:[{obj:"📄紙",kind:"paper",unit:"🟧",n:10}],note:"從中間對折，變成一半"}, o:["5個","20個","10個"], a:0, e:"對折變一半，10的一半是5。"}
+    ]
+  }}
+]}
+};
+
+/* =========================================================
+   附加題庫（加更多題，依單元 id 自動併入上面的 BANK）
+   ========================================================= */
+const MORE = {
+chinese:{
+  qc:{
+    basic:[
+      {q:"一（　）椅子", o:["張","朵","條"], a:0, e:"桌子、椅子、紙用「張」。"},
+      {q:"一（　）雨傘", o:["把","顆","張"], a:0, e:"傘、剪刀、椅子用「把」。"},
+      {q:"一（　）小鳥", o:["隻","頭","本"], a:0, e:"小動物、鳥用「隻」。"},
+      {q:"一（　）飯", o:["碗","張","枝"], a:0, e:"飯、湯用「碗」：一碗飯。"},
+      {q:"一（　）門", o:["扇","條","顆"], a:0, e:"門、窗用「扇」。"},
+      {q:"一（　）電視", o:["臺","朵","隻"], a:0, e:"電視、車用「臺」。"}
+    ],
+    adv:[
+      {q:"一（　）河", o:["條","張","顆"], a:0, e:"河、魚、路用「條」。"},
+      {q:"一（　）筷子", o:["雙","張","顆"], a:0, e:"成對的用「雙」：一雙筷子。"},
+      {q:"一（　）鞋子", o:["雙","張","本"], a:0, e:"鞋子成對用「雙」。"},
+      {q:"一（　）牛奶", o:["瓶","張","棵"], a:0, e:"裝在瓶子裡用「瓶」。"},
+      {q:"一（　）麵包", o:["個","張","條"], a:0, e:"麵包用「個」。"},
+      {q:"一（　）房子", o:["棟","張","隻"], a:0, e:"房子用「棟」。"}
+    ],
+    chal:[
+      {q:"一（　）歌", o:["首","張","顆"], a:0, e:"歌、詩用「首」：一首歌。"},
+      {q:"一（　）信", o:["封","張","顆"], a:0, e:"信用「封」：一封信。"},
+      {q:"一（　）課", o:["堂","張","顆"], a:0, e:"課用「堂」：一堂課。"},
+      {q:"一群群的（　）", o:["綿羊","彩虹","西瓜"], a:0, e:"一群群配動物：一群群的綿羊。"},
+      {q:"一串串的（　）", o:["葡萄","落葉","涼風"], a:0, e:"葡萄、香蕉用「一串串」。"},
+      {q:"下面哪一個量詞「用對了」？", o:["一首歌","一首牛","一首花"], a:0, e:"歌用「首」，一首歌對。"}
+    ]
+  },
+  de:{
+    basic:[
+      {q:"藍色（　）天空", o:["的","得"], a:0, e:"名詞（天空）前用「的」。"},
+      {q:"唱（　）很大聲", o:["得","的"], a:0, e:"動作後說程度用「得」。"},
+      {q:"香香（　）麵包", o:["的","得"], a:0, e:"形容名詞用「的」。"},
+      {q:"走（　）很慢", o:["得","的"], a:0, e:"「走得很慢」用「得」。"},
+      {q:"聰明（　）小孩", o:["的","得"], a:0, e:"名詞前用「的」。"},
+      {q:"睡（　）很熟", o:["得","的"], a:0, e:"「睡得很熟」用「得」。"}
+    ],
+    adv:[
+      {q:"妹妹笑（　）很甜。", o:["得","的"], a:0, e:"「笑得很甜」用「得」。"},
+      {q:"這是老師（　）桌子。", o:["的","得"], a:0, e:"名詞（桌子）前用「的」。"},
+      {q:"他跑（　）滿頭大汗。", o:["得","的"], a:0, e:"「跑得滿頭大汗」用「得」。"},
+      {q:"公園裡（　）花好香。", o:["的","得"], a:0, e:"名詞（花）前用「的」。"},
+      {q:"弟弟吃（　）好快。", o:["得","的"], a:0, e:"「吃得好快」用「得」。"},
+      {q:"哥哥畫（　）圖很漂亮。", o:["的","得"], a:0, e:"「哥哥畫的圖」，後接名詞用「的」。"}
+    ],
+    chal:[
+      {q:"「小狗跑（　）很快，搖著長長（　）尾巴。」依序填？", o:["得、的","的、得","得、得"], a:0, e:"跑得很快（得）、長長的尾巴（的）。"},
+      {q:"哪一句「正確」？", o:["他寫字寫得很美","他寫字寫的很美"], a:0, e:"動作後用「得」。"},
+      {q:"下面哪一句「用錯了」？", o:["我跳的很高","他笑得很開心","紅色的傘"], a:0, e:"「跳得很高」才對。"},
+      {q:"「美麗（　）蝴蝶飛（　）好高。」依序填？", o:["的、得","得、的","的、的"], a:0, e:"美麗的蝴蝶（的）、飛得好高（得）。"},
+      {q:"哪一句「正確」？", o:["雨下得好大","雨下的好大"], a:0, e:"動作（下）後用「得」。"},
+      {q:"「媽媽煮（　）菜很好吃，大家吃（　）好開心。」依序填？", o:["的、得","得、的","得、得"], a:0, e:"媽媽煮的菜（的）、吃得好開心（得）。"}
+    ]
+  },
+  zai:{
+    basic:[
+      {q:"小鳥（　）天上飛。", o:["在","再"], a:0, e:"地方用「在」。"},
+      {q:"寫完這一題，（　）寫下一題。", o:["再","在"], a:0, e:"接下來用「再」。"},
+      {q:"我（　）房間睡覺。", o:["在","再"], a:0, e:"地方用「在」。"},
+      {q:"等一下（　）打電話給你。", o:["再","在"], a:0, e:"待會兒用「再」。"},
+      {q:"弟弟（　）哭。", o:["在","再"], a:0, e:"正在做用「在」。"},
+      {q:"玩具玩好了（　）收起來。", o:["再","在"], a:0, e:"之後做用「再」。"}
+    ],
+    adv:[
+      {q:"貓咪（　）沙發上睡覺。", o:["在","再"], a:0, e:"地方用「在」。"},
+      {q:"這本書我想（　）看一次。", o:["再","在"], a:0, e:"又一次用「再」。"},
+      {q:"爸爸（　）洗車。", o:["在","再"], a:0, e:"正在做用「在」。"},
+      {q:"先排隊，（　）上車。", o:["再","在"], a:0, e:"下一步用「再」。"},
+      {q:"哥哥（　）圖書館看書。", o:["在","再"], a:0, e:"地方用「在」。"},
+      {q:"吃飽了（　）去散步。", o:["再","在"], a:0, e:"之後用「再」。"}
+    ],
+    chal:[
+      {q:"「我（　）家寫完功課，（　）出去玩。」依序填？", o:["在、再","再、在","在、在"], a:0, e:"在家（地方）、再出去（之後）。"},
+      {q:"哪一句「正確」？", o:["我們再見面吧","我們在見面吧"], a:0, e:"下次見面用「再」。"},
+      {q:"「妹妹（　）畫畫，畫完（　）給媽媽看。」依序填？", o:["在、再","再、在","在、在"], a:0, e:"在畫畫（正在）、再給媽媽看（之後）。"},
+      {q:"哪一句「正確」？", o:["他在睡覺","他再睡覺"], a:0, e:"正在做用「在」。"},
+      {q:"「先把手洗乾淨，（　）吃飯。」", o:["再","在"], a:0, e:"先…再…用「再」。"},
+      {q:"「小狗（　）門口等主人回來。」", o:["在","再"], a:0, e:"地方用「在」。"}
+    ]
+  },
+  zhuyin:{
+    basic:[
+      {q:"「貓」的注音是？", o:["ㄇㄠ","ㄇㄠˊ","ㄇㄚ"], a:0, e:"貓＝ㄇㄠ。"},
+      {q:"「狗」的注音是？", o:["ㄍㄡˇ","ㄎㄡˇ","ㄍㄡ"], a:0, e:"狗＝ㄍㄡˇ。"},
+      {q:"「魚」的注音是？", o:["ㄩˊ","ㄩˇ","ㄋㄩˊ"], a:0, e:"魚＝ㄩˊ。"},
+      {q:"「ㄔㄜ」是哪個字？", o:["車","扯","徹"], a:0, e:"ㄔㄜ第一聲是「車」。"},
+      {q:"「日」的注音是？", o:["ㄖˋ","ㄌˋ","ㄖˊ"], a:0, e:"日＝ㄖˋ。"},
+      {q:"「ㄩㄝˋ」是哪個字？", o:["月","用","羊"], a:0, e:"月念ㄩㄝˋ；用念ㄩㄥˋ、羊念ㄧㄤˊ，都不一樣。"}
+    ],
+    adv:[
+      {q:"「重要」的「重」念？", o:["ㄓㄨㄥˋ","ㄔㄨㄥˊ"], a:0, e:"重要念ㄓㄨㄥˋ。"},
+      {q:"「重複」的「重」念？", o:["ㄔㄨㄥˊ","ㄓㄨㄥˋ"], a:0, e:"重複（再一次）念ㄔㄨㄥˊ。"},
+      {q:"「音樂」的「樂」念？", o:["ㄩㄝˋ","ㄌㄜˋ"], a:0, e:"音樂念ㄩㄝˋ。"},
+      {q:"「快樂」的「樂」念？", o:["ㄌㄜˋ","ㄩㄝˋ"], a:0, e:"快樂念ㄌㄜˋ。"},
+      {q:"「行人」的「行」念？", o:["ㄒㄧㄥˊ","ㄏㄤˊ"], a:0, e:"行人、走路念ㄒㄧㄥˊ。"},
+      {q:"「教書」的「教」念？", o:["ㄐㄧㄠ","ㄐㄧㄠˋ"], a:0, e:"教書（動作）念ㄐㄧㄠ。"}
+    ],
+    chal:[
+      {q:"「ㄆㄥˊ ㄧㄡˇ」是哪個語詞？", o:["朋友","旁邊","平安"], a:0, e:"ㄆㄥˊ ㄧㄡˇ＝朋友。"},
+      {q:"「ㄉㄨˊ ㄕㄨ」是哪個語詞？", o:["讀書","圖書","毒蛇"], a:0, e:"ㄉㄨˊ ㄕㄨ＝讀書。"},
+      {q:"「ㄒㄧˇ ㄏㄨㄢ」是哪個語詞？", o:["喜歡","西瓜","洗碗"], a:0, e:"ㄒㄧˇ ㄏㄨㄢ＝喜歡。"},
+      {q:"「ㄊㄞˋ ㄧㄤˊ」是哪個語詞？", o:["太陽","大洋","台灣"], a:0, e:"ㄊㄞˋ ㄧㄤˊ＝太陽。"},
+      {q:"「ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ」是？", o:["腳踏車","計程車","公車"], a:0, e:"ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ＝腳踏車。"},
+      {q:"「ㄒㄧㄠˇ ㄒㄧㄣ」是哪個語詞？", o:["小心","開心","消息"], a:0, e:"小心念ㄒㄧㄠˇ ㄒㄧㄣ；開心念ㄎㄞ ㄒㄧㄣ、消息念ㄒㄧㄠ ㄒㄧˊ。"}
+    ]
+  },
+  radical:{
+    basic:[
+      {q:"「河」的部首是？", o:["水（氵）","可","口"], a:0, e:"和水有關用三點水。"},
+      {q:"「明」的部首是？", o:["日","月","口"], a:0, e:"明的部首是「日」。"},
+      {q:"「魚」的部首是？", o:["魚","田","火"], a:0, e:"魚自己就是部首。"},
+      {q:"「人」有幾畫？", o:["2畫","1畫","3畫"], a:0, e:"人是2畫。"},
+      {q:"「土」有幾畫？", o:["3畫","2畫","4畫"], a:0, e:"土是3畫。"},
+      {q:"「火」的部首是？", o:["火","人","十"], a:0, e:"火自己就是部首。"}
+    ],
+    adv:[
+      {q:"「想」的部首是？", o:["心","木","目"], a:0, e:"想的部首是「心」。"},
+      {q:"「跑」的部首是？", o:["足（⻊）","包","口"], a:0, e:"跑的部首是足字旁。"},
+      {q:"「說」的部首是？", o:["言（訁）","兌","口"], a:0, e:"說的部首是言字旁。"},
+      {q:"「飯」的部首是？", o:["食（飠）","反","人"], a:0, e:"飯的部首是食字旁。"},
+      {q:"「家」有幾畫？", o:["10畫","9畫","11畫"], a:0, e:"家是10畫。"},
+      {q:"「飛」有幾畫？", o:["9畫","8畫","10畫"], a:0, e:"飛是9畫。"}
+    ],
+    chal:[
+      {q:"「謝」的部首是？", o:["言","身","寸"], a:0, e:"謝的部首是言字旁。"},
+      {q:"「綠」的部首是？", o:["糸（糹）","水","白"], a:0, e:"和線、顏色有關用糸字旁。"},
+      {q:"「問」的部首是？", o:["口","門","日"], a:0, e:"問的部首是「口」。"},
+      {q:"「聞」的部首是？", o:["耳","門","口"], a:0, e:"聞（用耳朵聽）部首是「耳」。"},
+      {q:"「教」有幾畫？", o:["11畫","10畫","12畫"], a:0, e:"教是11畫。"},
+      {q:"「綠」和「線」的部首一樣嗎？是哪一個？", o:["糸","水","白"], a:0, e:"兩個都是糸字旁。"}
+    ]
+  },
+  cloze:{
+    basic:[
+      {q:"天氣很冷，我（　）多穿衣服。", o:["要","不","別"], a:0, e:"天冷「要」多穿衣服。"},
+      {q:"上課（　）認真聽講。", o:["要","別","不"], a:0, e:"上課「要」認真。"},
+      {q:"弟弟跌倒了，（　）哭了起來。", o:["就","還","只"], a:0, e:"接著發生用「就」。"},
+      {q:"我又喜歡蘋果，（　）喜歡香蕉。", o:["又","只","別"], a:0, e:"又…又…並列。"},
+      {q:"雨停了，太陽（　）出來了。", o:["又","別","不"], a:0, e:"再次出現用「又」。"},
+      {q:"寫完功課（　）可以看電視。", o:["就","別","不"], a:0, e:"完成後用「就」。"}
+    ],
+    adv:[
+      {q:"雖然下雨，（　）我還是很開心。", o:["但是","因為","所以"], a:0, e:"雖然…但是…轉折。"},
+      {q:"因為下雨，（　）我帶了雨傘。", o:["所以","但是","雖然"], a:0, e:"因為…所以…前因後果。"},
+      {q:"他跑得（　）快，像一陣風。", o:["好","不","別"], a:0, e:"形容很快用「好快」。"},
+      {q:"我（　）寫功課（　）聽音樂。", o:["一邊…一邊","因為…所以","雖然…但是"], a:0, e:"同時做兩件事用「一邊…一邊」。"},
+      {q:"哥哥（　）我大三歲。", o:["比","跟","和"], a:0, e:"比較大小用「比」。"},
+      {q:"妹妹的個子（　）我矮。", o:["比","跟","又"], a:0, e:"比較高矮用「比」。"}
+    ],
+    chal:[
+      {q:"「他是我最好的朋友，我們（　）一起玩。」", o:["常常","從來","一點"], a:0, e:"經常一起用「常常」。"},
+      {q:"哪個語詞和「美麗」意思相近？", o:["漂亮","難看","普通"], a:0, e:"美麗＝漂亮。"},
+      {q:"哪個語詞和「快樂」意思「相反」？", o:["傷心","開心","高興"], a:0, e:"快樂的相反是傷心。"},
+      {q:"「水（　）的流著」最適合填？", o:["嘩啦嘩啦","呼呼","汪汪"], a:0, e:"水聲是「嘩啦嘩啦」。"},
+      {q:"「小狗（　）的叫」最適合填？", o:["汪汪","喵喵","呱呱"], a:0, e:"狗叫聲是「汪汪」。"},
+      {q:"「小貓（　）的叫」最適合填？", o:["喵喵","汪汪","哞哞"], a:0, e:"貓叫聲是「喵喵」。"}
+    ]
+  },
+  antonym:{
+    basic:[
+      {q:"「來」的相反是？", o:["去","走","跑"], a:0, e:"來↔去。"},
+      {q:"「新」的相反是？", o:["舊","亮","好"], a:0, e:"新↔舊。"},
+      {q:"「開心」的相反是？", o:["難過","高興","快樂"], a:0, e:"開心↔難過。"},
+      {q:"「白天」的相反是？", o:["晚上","中午","早上"], a:0, e:"白天↔晚上。"},
+      {q:"「裡」的相反是？", o:["外","中","旁"], a:0, e:"裡↔外。"},
+      {q:"「站」的相反是？", o:["坐","走","跑"], a:0, e:"站↔坐。"}
+    ],
+    adv:[
+      {q:"「贏」的相反是？", o:["輸","比","玩"], a:0, e:"贏↔輸。"},
+      {q:"「對」的相反是？", o:["錯","好","真"], a:0, e:"對↔錯。"},
+      {q:"「乾」的相反是？", o:["濕","水","冰"], a:0, e:"乾↔濕。"},
+      {q:"「強」的相反是？", o:["弱","大","硬"], a:0, e:"強↔弱。"},
+      {q:"「飽」的相反是？", o:["餓","吃","飯"], a:0, e:"飽↔餓。"},
+      {q:"「忙」的相反是？", o:["閒","累","慢"], a:0, e:"忙↔閒。"}
+    ],
+    chal:[
+      {q:"「成功」的相反是？", o:["失敗","努力","完成"], a:0, e:"成功↔失敗。"},
+      {q:"「危險」的相反是？", o:["安全","小心","害怕"], a:0, e:"危險↔安全。"},
+      {q:"「容易」的相反是？", o:["困難","簡單","輕鬆"], a:0, e:"容易↔困難。"},
+      {q:"「勇敢」的相反是？", o:["膽小","害怕","緊張"], a:0, e:"勇敢↔膽小。"},
+      {q:"「安靜」的相反是？", o:["吵鬧","小聲","休息"], a:0, e:"安靜↔吵鬧。"},
+      {q:"「記得」的相反是？", o:["忘記","知道","想起"], a:0, e:"記得↔忘記。"}
+    ]
+  },
+  reading:{
+    basic:[
+      {q:"「小華有三顆糖，給了妹妹一顆。」小華還剩幾顆？", o:["兩顆","三顆","一顆"], a:0, e:"3−1＝2顆。"},
+      {q:"「太陽下山了，天色慢慢變黑。」現在是什麼時候？", o:["傍晚","早上","中午"], a:0, e:"太陽下山是傍晚。"},
+      {q:"「小明撐著傘走在路上。」現在天氣可能是？", o:["下雨","晴天","刮大風"], a:0, e:"撐傘表示在下雨。"},
+      {q:"「弟弟肚子餓，咕嚕咕嚕叫。」弟弟現在想做什麼？", o:["吃東西","睡覺","玩耍"], a:0, e:"肚子餓想吃東西。"},
+      {q:"「小花穿上厚外套和圍巾。」現在是什麼季節？", o:["冬天","夏天","春天"], a:0, e:"穿很厚是冬天。"},
+      {q:"「老師說：『大家要排隊。』」我們應該怎麼做？", o:["排好隊","跑來跑去","大聲說話"], a:0, e:"要照老師說的排好隊。"}
+    ],
+    adv:[
+      {q:"「小貓追著毛線球跑來跑去，玩得好開心。」小貓在做什麼？", o:["玩毛線球","睡覺","吃飯"], a:0, e:"在玩毛線球。"},
+      {q:"「下課了，同學們到操場上玩。」他們在哪裡玩？", o:["操場","教室","圖書館"], a:0, e:"到操場上玩。"},
+      {q:"「媽媽說：『謝謝你幫我提東西。』」小明做了什麼？", o:["幫忙提東西","打掃","寫功課"], a:0, e:"幫媽媽提東西。"},
+      {q:"「螞蟻們合力把食物搬回家。」這個故事告訴我們？", o:["團結合作力量大","要多吃東西","螞蟻很小"], a:0, e:"合力＝團結合作。"},
+      {q:"「小鳥的翅膀受傷了，小華幫牠包紮。」小華是個怎樣的孩子？", o:["有愛心","粗心","害羞"], a:0, e:"幫助小鳥是有愛心。"},
+      {q:"「天上烏雲密布，好像快下雨了。」接下來可能會？", o:["下雨","出太陽","下雪"], a:0, e:"烏雲密布快下雨。"}
+    ],
+    chal:[
+      {q:"「龜兔賽跑，兔子睡著了，烏龜慢慢爬到終點得冠軍。」這故事告訴我們？", o:["不能驕傲、要堅持","跑步很重要","睡覺很舒服"], a:0, e:"兔子驕傲輸了，烏龜堅持贏了。"},
+      {q:"「小華每天早起讀書，從不偷懶。」小華是個怎樣的孩子？", o:["勤勞用功","愛睡覺","貪玩"], a:0, e:"早起讀書是勤勞用功。"},
+      {q:"「螞蟻在夏天努力存糧食，冬天就不怕餓。」這告訴我們？", o:["要事先準備","夏天很熱","螞蟻很忙"], a:0, e:"先準備，以後就不怕。"},
+      {q:"「弟弟把玩具借給同學玩。」弟弟懂得？", o:["分享","小氣","生氣"], a:0, e:"把東西借別人是分享。"},
+      {q:"「妹妹打破杯子，主動跟媽媽道歉。」妹妹是個怎樣的孩子？", o:["誠實勇敢","愛哭","粗心"], a:0, e:"主動承認是誠實勇敢。"},
+      {q:"「小明看到地上有垃圾，撿起來丟進垃圾桶。」小明做了什麼好事？", o:["保持環境乾淨","亂丟垃圾","踢垃圾"], a:0, e:"撿垃圾讓環境乾淨。"}
+    ]
+  },
+  punc:{
+    basic:[
+      {q:"「你叫什麼名字（　）」括號填？", o:["？","。","！"], a:0, e:"問句用問號。"},
+      {q:"「我今年七歲（　）」括號填？", o:["。","？","！"], a:0, e:"普通說完用句號。"},
+      {q:"「好痛（　）」括號填？", o:["！","。","、"], a:0, e:"喊痛用驚嘆號。"},
+      {q:"「我有筆（　）橡皮擦和尺。」括號填？", o:["、","。","？"], a:0, e:"並列用頓號。"},
+      {q:"「太好了（　）」括號填？", o:["！","。","？"], a:0, e:"高興用驚嘆號。"},
+      {q:"「這是什麼（　）」括號填？", o:["？","。","，"], a:0, e:"問句用問號。"}
+    ],
+    adv:[
+      {q:"「天空好藍（　）雲好白。」括號填？", o:["，","。","？"], a:0, e:"句中停頓用逗號。"},
+      {q:"「你吃飯了嗎（　）」括號填？", o:["？","！","。"], a:0, e:"問句用問號。"},
+      {q:"「哇（　）好大的西瓜！」括號填？", o:["！","。","、"], a:0, e:"驚嘆用驚嘆號。"},
+      {q:"「我喜歡蘋果（　）香蕉（　）西瓜。」依序填？", o:["、、","。。","？？"], a:0, e:"並列都用頓號。"},
+      {q:"「下課了（　）我們去玩吧！」括號填？", o:["，","。","？"], a:0, e:"句中停頓用逗號。"},
+      {q:"「他到底在哪裡（　）」括號填？", o:["？","。","！"], a:0, e:"問句用問號。"}
+    ],
+    chal:[
+      {q:"「小明說（　）『我要回家了。』」括號填？", o:["：","，","。"], a:0, e:"說話前面用冒號。"},
+      {q:"哪一句標點「完全正確」？", o:["你好嗎？我很好。","你好嗎。我很好？","你好嗎，我很好！"], a:0, e:"問句問號、述句句號。"},
+      {q:"「今天天氣真好（　）我們去公園玩（　）」依序填？", o:["，、！","。、？","？、。"], a:0, e:"逗號停頓、驚嘆號表開心。"},
+      {q:"「媽媽問（　）『你功課寫完了嗎（　）』」依序填？", o:["：、？","，、。","。、！"], a:0, e:"冒號＋問句問號。"},
+      {q:"「啊（　）我的鉛筆掉了（　）」依序填？", o:["！、！","。、。","、、？"], a:0, e:"驚呼都用驚嘆號。"},
+      {q:"列出「小明、小華、小美」中間的標點叫什麼？", o:["頓號","逗號","句號"], a:0, e:"並列詞語用頓號。"}
+    ]
+  }
+},
+math:{
+  place:{
+    basic:[
+      {q:"「34」的「3」表示多少？", o:["3個十","3個一","3個百"], a:0, e:"十位的3代表30。"},
+      {q:"「58」是幾個十和幾個一？", o:["5個十8個一","8個十5個一","58個一"], a:0, e:"58＝5個十＋8個一。"},
+      {q:"7個十和2個一是多少？", o:["72","27","720"], a:0, e:"70＋2＝72。"},
+      {q:"「20」有幾個十？", o:["2個十","0個十","20個十"], a:0, e:"20＝2個十。"},
+      {q:"「46」的「6」表示什麼？", o:["6個一","6個十","6個百"], a:0, e:"6在個位是6個一。"},
+      {q:"「3個十」是多少？", o:["30","3","13"], a:0, e:"3個十＝30。"}
+    ],
+    adv:[
+      {q:"6個十和11個一是多少？", o:["71","61","17"], a:0, e:"60＋11＝71。"},
+      {q:"哪個數的「7」表示7個十？", o:["71","17","27"], a:0, e:"71的7在十位。"},
+      {q:"3個十和16個一是多少？", o:["46","36","19"], a:0, e:"30＋16＝46。"},
+      {q:"十位是9、個位是2，這個數是？", o:["92","29","920"], a:0, e:"十位9、個位2＝92。"},
+      {q:"「64」比6個十多幾個一？", o:["4個一","6個一","64個一"], a:0, e:"64＝6個十＋4個一。"},
+      {q:"「80」是幾個十？", o:["8個十","0個十","80個十"], a:0, e:"80＝8個十。"}
+    ],
+    chal:[
+      {q:"我比60小，個位是3，十位數字是5，我是？", o:["53","63","35"], a:0, e:"十位5、個位3＝53，比60小。"},
+      {q:"我比40大，個位是7，十位比個位少3，我是？", o:["47","74","57"], a:0, e:"個位7，十位4（7−3），47比40大。"},
+      {q:"十位數字是5、個位數字是8的數是？", o:["58","85","508"], a:0, e:"十位5、個位8＝58。"},
+      {q:"比70大、比80小，十位加個位等於9，我是？", o:["72","81","63"], a:0, e:"72：7＋2＝9，且在70和80之間。"},
+      {q:"哪個數的「5」和「85」的「5」表示一樣多？", o:["25","58","50"], a:0, e:"85的5在個位，25的5也在個位。"},
+      {q:"有3個十和24個一，合起來是？", o:["54","42","34"], a:0, e:"30＋24＝54。"}
+    ]
+  },
+  count:{
+    basic:[
+      {q:"一盒蠟筆10枝，4盒是幾枝？", o:["40","14","4"], a:0, e:"4個10＝40。"},
+      {q:"70再加1是多少？", o:["71","80","69"], a:0, e:"70＋1＝71。"},
+      {q:"數數看：5、10、15、20、（　）", o:["25","21","30"], a:0, e:"每次加5。"},
+      {q:"一袋10顆糖，3袋是幾顆？", o:["30","13","3"], a:0, e:"3個10＝30。"},
+      {q:"98再加2是多少？", o:["100","99","90"], a:0, e:"98、99、100…98＋2＝100，剛好滿100。"},
+      {q:"40再放1串（10個）是幾個？", o:["50","41","30"], a:0, e:"40＋10＝50。"}
+    ],
+    adv:[
+      {q:"5盒每盒10個，再加3個，共幾個？", o:["53","35","50"], a:0, e:"50＋3＝53。"},
+      {q:"7串每串10顆，吃掉1串剩幾顆？", o:["60","70","69"], a:0, e:"70−10＝60。"},
+      {q:"百數表中，47下面一格（加10）是多少？", o:["57","48","37"], a:0, e:"47＋10＝57。"},
+      {q:"百數表中，62右邊一格是多少？", o:["63","72","61"], a:0, e:"62＋1＝63。"},
+      {q:"3條（每條10）和14個一，合起來是？", o:["44","34","314"], a:0, e:"30＋14＝44。"},
+      {q:"9盒每盒10個是幾個？", o:["90","19","99"], a:0, e:"9個10＝90。"}
+    ],
+    chal:[
+      {q:"7串香蕉（70根），吃掉1串再吃2根，剩幾根？", o:["58","60","68"], a:0, e:"70−10−2＝58。"},
+      {q:"找規律：88、78、（　）、（　）…第四個數是多少？", o:["58","68","48"], a:0, e:"88、78、68、58。"},
+      {q:"百數表：24往下兩格（先＋10再＋10）是多少？", o:["44","34","46"], a:0, e:"24→34→44。"},
+      {q:"百數表：51正下方第三列同欄是多少？", o:["71","61","81"], a:0, e:"51＋10＋10＝71。"},
+      {q:"找規律：45、50、55、（　）括號裡是多少？", o:["60","56","65"], a:0, e:"55＋5＝60。"},
+      {q:"1袋10顆，8袋又5顆是幾顆？", o:["85","58","80"], a:0, e:"80＋5＝85。"}
+    ]
+  },
+  compare:{
+    basic:[
+      {q:"56和65哪個大？", o:["65","56"], a:0, e:"65比56大。"},
+      {q:"88和80哪個大？", o:["88","80"], a:0, e:"88比80大。"},
+      {q:"哪個數最大？", o:["94","49","90"], a:0, e:"94最大。"},
+      {q:"哪個數最小？", o:["23","32","30"], a:0, e:"23最小。"},
+      {q:"67和76哪個大？", o:["76","67"], a:0, e:"76比67大。"},
+      {q:"50和49哪個大？", o:["50","49"], a:0, e:"50比49大。"}
+    ],
+    adv:[
+      {q:"從大到小排：35、53、30，最大的是？", o:["53","35","30"], a:0, e:"53最大。"},
+      {q:"跳繩：小明62、小華75、小美58，最多的是？", o:["小華75","小明62","小美58"], a:0, e:"75最多。"},
+      {q:"十位是7、比72大又比78小，可能是？", o:["75","71","80"], a:0, e:"75在72和78中間。"},
+      {q:"哪個數比60小？", o:["58","62","70"], a:0, e:"58比60小。"},
+      {q:"哪個數介於40和50中間？", o:["45","55","35"], a:0, e:"45在40和50之間。"},
+      {q:"由小到大排：71、17、77，最小是？", o:["17","71","77"], a:0, e:"17最小。"}
+    ],
+    chal:[
+      {q:"比46大、比52小的數，哪個符合？", o:["50","45","54"], a:0, e:"50在46和52之間。"},
+      {q:"四個數83、38、80、8，第二大是？", o:["80","83","38"], a:0, e:"最大83，第二大80。"},
+      {q:"用4和9排成兩位數，最大是？", o:["94","49","99"], a:0, e:"大數字放十位：94。"},
+      {q:"哪個錢比較多：67元 還是 76元？", o:["76元","67元"], a:0, e:"76比67多。"},
+      {q:"95、86、79中，最大和最小相差多少？", o:["16","9","7"], a:0, e:"95−79＝16。"},
+      {q:"67、76、71中，哪個最接近70？", o:["71","67","76"], a:0, e:"71離70只差1。"}
+    ]
+  },
+  seq:{
+    basic:[
+      {q:"80的前一個數是？", o:["79","81","70"], a:0, e:"80前面是79。"},
+      {q:"39的後一個數是？", o:["40","38","49"], a:0, e:"39後面是40。"},
+      {q:"數列：5、10、15、（　）", o:["20","16","25"], a:0, e:"每次加5。"},
+      {q:"90的後一個數是？", o:["91","89","100"], a:0, e:"90後面是91。"},
+      {q:"數列：10、8、6、（　）", o:["4","5","7"], a:0, e:"每次減2。"},
+      {q:"70的前一個數是？", o:["69","71","60"], a:0, e:"70前面是69。"}
+    ],
+    adv:[
+      {q:"88、78、（　）、58，中間是？", o:["68","80","70"], a:0, e:"每次減10：68。"},
+      {q:"找規律：30、40、50、（　）括號裡是多少？", o:["60","51","55"], a:0, e:"50＋10＝60。"},
+      {q:"找規律：96、86、（　）、（　）第三個數是多少？", o:["76","66","84"], a:0, e:"96、86、76…第三個76。"},
+      {q:"數列：20、25、30、（　）", o:["35","31","40"], a:0, e:"每次加5。"},
+      {q:"65、55、45、（　）", o:["35","44","55"], a:0, e:"每次減10：35。"},
+      {q:"找規律：50、52、54、（　）括號裡是多少？", o:["56","55","60"], a:0, e:"54＋2＝56。"}
+    ],
+    chal:[
+      {q:"找規律：（　）、66、56、（　）、36　第一個（　）是多少？", o:["76","56","46"], a:0, e:"66前面是76。"},
+      {q:"找規律：40、45、50、（　）括號裡是多少？", o:["55","51","60"], a:0, e:"50＋5＝55。"},
+      {q:"找規律：100、95、90、（　）括號裡是多少？", o:["85","86","80"], a:0, e:"90−5＝85。"},
+      {q:"兩天一數，從2開始：2、4、6、8、（　）", o:["10","9","12"], a:0, e:"每次加2：8＋2＝10。"},
+      {q:"60、65、70、（　）、（　），第五個數是？", o:["80","75","85"], a:0, e:"60、65、70、75、80。"},
+      {q:"找規律：90、87、84、（　）括號裡是多少？", o:["81","82","80"], a:0, e:"84−3＝81。"}
+    ]
+  },
+  add:{
+    basic:[
+      {q:"23 ＋ 14 ＝ ？", o:["37","36","47"], a:0, e:"23＋14＝37。"},
+      {q:"40 ＋ 20 ＝ ？", o:["60","42","80"], a:0, e:"40＋20＝60。"},
+      {q:"51 ＋ 6 ＝ ？", o:["57","56","111"], a:0, e:"51＋6＝57。"},
+      {q:"25 ＋ 30 ＝ ？", o:["55","52","85"], a:0, e:"25＋30＝55。"},
+      {q:"62 ＋ 5 ＝ ？", o:["67","66","112"], a:0, e:"62＋5＝67。"},
+      {q:"30 ＋ 30 ＝ ？", o:["60","33","90"], a:0, e:"30＋30＝60。"}
+    ],
+    adv:[
+      {q:"47 ＋ 8 ＝ ？", o:["55","54","128"], a:0, e:"47＋8＝55。"},
+      {q:"36 ＋ 9 ＝ ？", o:["45","44","315"], a:0, e:"36＋9＝45。"},
+      {q:"27 ＋ 16 ＝ ？", o:["43","33","313"], a:0, e:"27＋16＝43。"},
+      {q:"58 ＋ 7 ＝ ？", o:["65","55","128"], a:0, e:"58＋7＝65。"},
+      {q:"45 ＋ 28 ＝ ？", o:["73","63","613"], a:0, e:"45＋28＝73。"},
+      {q:"64 ＋ 9 ＝ ？", o:["73","63","613"], a:0, e:"64＋9＝73。"}
+    ],
+    chal:[
+      {q:"15 ＋ 15 ＋ 10 ＝ ？", o:["40","30","50"], a:0, e:"15＋15＝30，30＋10＝40。"},
+      {q:"7 ＋ 28 ＋ 5 ＝ ？", o:["40","30","35"], a:0, e:"7＋28＝35，35＋5＝40。"},
+      {q:"52 ＋ 39 ＝ ？", o:["91","81","71"], a:0, e:"52＋39＝91。"},
+      {q:"哪個算式的答案是 60？", o:["30＋30","25＋25","40＋30"], a:0, e:"30＋30＝60。"},
+      {q:"38 ＋ （　）＝ 40，括號是？", o:["2","1","12"], a:0, e:"38＋2＝40。"},
+      {q:"47 ＋ 36 ＝ ？", o:["83","73","93"], a:0, e:"47＋36＝83。"}
+    ]
+  },
+  sub:{
+    basic:[
+      {q:"68 − 34 ＝ ？", o:["34","44","24"], a:0, e:"68−34＝34。"},
+      {q:"57 − 5 ＝ ？", o:["52","62","50"], a:0, e:"57−5＝52。"},
+      {q:"90 − 40 ＝ ？", o:["50","130","54"], a:0, e:"90−40＝50。"},
+      {q:"46 − 6 ＝ ？", o:["40","52","46"], a:0, e:"46−6＝40。"},
+      {q:"28 − 8 ＝ ？", o:["20","36","22"], a:0, e:"28−8＝20。"},
+      {q:"70 − 30 ＝ ？", o:["40","100","73"], a:0, e:"70−30＝40。"}
+    ],
+    adv:[
+      {q:"52 − 8 ＝ ？", o:["44","46","60"], a:0, e:"52−8＝44。"},
+      {q:"70 − 6 ＝ ？", o:["64","76","66"], a:0, e:"70−6＝64。"},
+      {q:"45 − 9 ＝ ？", o:["36","44","54"], a:0, e:"45−9＝36。"},
+      {q:"64 − 28 ＝ ？", o:["36","46","44"], a:0, e:"64−28＝36。"},
+      {q:"81 − 7 ＝ ？", o:["74","84","76"], a:0, e:"81−7＝74。"},
+      {q:"93 − 5 ＝ ？", o:["88","98","82"], a:0, e:"93−5＝88。"}
+    ],
+    chal:[
+      {q:"80 − 30 − 5 ＝ ？", o:["45","50","55"], a:0, e:"80−30＝50，50−5＝45。"},
+      {q:"73 − 26 ＝ ？", o:["47","53","99"], a:0, e:"73−26＝47。"},
+      {q:"（　）− 8 ＝ 44，括號是？", o:["52","36","42"], a:0, e:"52−8＝44。"},
+      {q:"100 − 40 ＝ ？", o:["60","40","140"], a:0, e:"100−40＝60。"},
+      {q:"91 − 26 ＝ ？", o:["65","75","55"], a:0, e:"91−26＝65。"},
+      {q:"53 − 7 − 6 ＝ ？", o:["40","46","33"], a:0, e:"53−7＝46，46−6＝40。"}
+    ]
+  },
+  word:{
+    basic:[
+      {q:"小明有15顆糖，吃掉4顆，還剩幾顆？", o:["11顆","19顆","15顆"], a:0, e:"15−4＝11。"},
+      {q:"樹上有12隻鳥，又飛來6隻，現在幾隻？", o:["18隻","6隻","12隻"], a:0, e:"12＋6＝18。"},
+      {q:"男生14人、女生13人，全班幾人？", o:["27人","1人","24人"], a:0, e:"14＋13＝27。"},
+      {q:"籃子有20顆蘋果，拿走8顆，剩幾顆？", o:["12顆","28顆","20顆"], a:0, e:"20−8＝12。"},
+      {q:"停車場有32輛車，開走11輛，剩幾輛？", o:["21輛","43輛","32輛"], a:0, e:"32−11＝21。"},
+      {q:"小華折18隻紙鶴，妹妹折5隻，共幾隻？", o:["23隻","13隻","18隻"], a:0, e:"18＋5＝23。"}
+    ],
+    adv:[
+      {q:"操場有45人，走了18人，還剩幾人？", o:["27人","63人","45人"], a:0, e:"45−18＝27。"},
+      {q:"故事書26本，又買17本，共幾本？", o:["43本","33本","9本"], a:0, e:"26＋17＝43。"},
+      {q:"哥哥存58元，弟弟比哥哥少12元，弟弟存多少？", o:["46元","70元","12元"], a:0, e:"58−12＝46。"},
+      {q:"一盒蛋24個，用了8個，還剩幾個？", o:["16個","32個","24個"], a:0, e:"24−8＝16。"},
+      {q:"紅花35朵、白花27朵，紅花比白花多幾朵？", o:["8朵","62朵","12朵"], a:0, e:"35−27＝8。"},
+      {q:"車上19人，下了7人，又上5人，現在幾人？", o:["17人","31人","12人"], a:0, e:"19−7＝12，12＋5＝17。"}
+    ],
+    chal:[
+      {q:"小明有40元，買28元的筆記本，找回幾元？", o:["12元","68元","28元"], a:0, e:"40−28＝12。"},
+      {q:"蘋果樹56棵，比梨子樹多9棵，梨子樹有幾棵？", o:["47棵","65棵","9棵"], a:0, e:"56−9＝47。"},
+      {q:"一年級有2班，每班25人，共幾人？", o:["50人","27人","23人"], a:0, e:"25＋25＝50。"},
+      {q:"一打（12個）雞蛋，煮了5個，還剩幾個？", o:["7個","17個","12個"], a:0, e:"12−5＝7。"},
+      {q:"小華有63張貼紙，送同學18張，還剩幾張？", o:["45張","81張","55張"], a:0, e:"63−18＝45。"},
+      {q:"池塘有34隻鴨子，游走15隻，又來8隻，現在幾隻？", o:["27隻","19隻","42隻"], a:0, e:"34−15＝19，19＋8＝27。"}
+    ]
+  },
+  money:{
+    basic:[
+      {q:"1個10元和3個5元，共多少？", o:["25元","13元","35元"], a:0, e:"10＋15＝25。"},
+      {q:"4個10元是多少？", o:["40元","14元","4元"], a:0, e:"4個10＝40。"},
+      {q:"1張100元換幾個5元？", o:["20個","10個","5個"], a:0, e:"100÷5＝20。"},
+      {q:"2個10元和1個5元，共多少？", o:["25元","21元","15元"], a:0, e:"20＋5＝25。"},
+      {q:"1個50元和2個10元，共多少？", o:["70元","52元","30元"], a:0, e:"50＋20＝70。"},
+      {q:"6個5元是多少？", o:["30元","11元","65元"], a:0, e:"6個5＝30。"}
+    ],
+    adv:[
+      {q:"買45元的麵包，最少付幾個10元才夠？", o:["5個","4個","45個"], a:0, e:"5個10＝50≥45，4個只有40不夠。"},
+      {q:"28元的飲料用10元付，最少幾個？", o:["3個","2個","28個"], a:0, e:"3個10＝30≥28。"},
+      {q:"50＋10＋5＋5＋1＋1 是幾元？", o:["72元","70元","62元"], a:0, e:"50＋10＋10＋2＝72。"},
+      {q:"買60元玩具，已付5個10元，還差幾元？", o:["10元","5元","1元"], a:0, e:"50＋10＝60，還差10元。"},
+      {q:"25元橡皮擦，有4個10元，最少付幾個10元？", o:["3個","2個","4個"], a:0, e:"3個10＝30≥25。"},
+      {q:"10＋10＋5＋5＋5＋1＋1＋1 是幾元？", o:["38元","35元","40元"], a:0, e:"20＋15＋3＝38。"}
+    ],
+    chal:[
+      {q:"65元要剛好付，用幾個10和幾個5？", o:["6個10和1個5","5個10和3個5","6個10和5個1"], a:0, e:"60＋5＝65。"},
+      {q:"阿明有2個10元，買47元的書，媽媽最少再給幾個10元？", o:["3個","2個","4個"], a:0, e:"20＋30＝50≥47，2個只到40不夠。"},
+      {q:"哥哥買38元卡片，付4個10元，找回幾元？", o:["2元","8元","4元"], a:0, e:"40−38＝2。"},
+      {q:"小美：3個10、1個5；小強：1個50，誰錢多？", o:["小強","小美","一樣多"], a:0, e:"小美35元，小強50元。"},
+      {q:"用2個錢幣付60元，要怎麼付？", o:["50元＋10元","50元＋5元","10元＋10元"], a:0, e:"50＋10＝60，剛好兩個。"},
+      {q:"買50元布丁，只用10元付，要幾個？", o:["5個","4個","10個"], a:0, e:"50÷10＝5。"}
+    ]
+  },
+  cal:{
+    basic:[
+      {q:"今天9月10日，昨天是幾日？", o:["9月9日","9月11日","9月10日"], a:0, e:"昨天＝前一天＝9日。"},
+      {q:"今天3月8日，明天是幾日？", o:["3月9日","3月7日","3月10日"], a:0, e:"明天＝後一天＝9日。"},
+      {q:"一天有幾個小時？", o:["24小時","12小時","7小時"], a:0, e:"一天24小時。"},
+      {q:"星期六的後一天是星期幾？", o:["星期日","星期五","星期六"], a:0, e:"六的下一天是星期日。"},
+      {q:"一個星期有幾個星期日？", o:["1個","2個","7個"], a:0, e:"一週只有1個星期日。"},
+      {q:"明天是5月2日，昨天是幾日？", o:["4月30日","5月1日","5月3日"], a:0, e:"明天2日→今天1日→昨天是4月30日。"}
+    ],
+    adv:[
+      {q:"5月1日是星期三，5月8日是星期幾？", o:["星期三","星期四","星期二"], a:0, e:"過7天還是星期三。"},
+      {q:"6月3日星期一，6月10日星期幾？", o:["星期一","星期二","星期日"], a:0, e:"過7天還是星期一。"},
+      {q:"看月曆，這個月有幾天是星期日？（自己在月曆上找找看）", vis:{type:"calendar",month:7,first:2,days:31}, o:["4天","5天","3天"], a:0, e:"星期日是6、13、20、27，共4天。"},
+      {q:"看月曆，這個月第三個星期二是幾日？（自己在月曆上找找看）", vis:{type:"calendar",month:7,first:2,days:31}, o:["15日","8日","22日"], a:0, e:"星期二是1、8、15、22、29，第三個是15日。"},
+      {q:"昨天是10月15日星期五，今天幾日星期幾？", o:["10月16日星期六","10月14日星期四","10月17日星期日"], a:0, e:"今天＝後一天＝16日星期六。"},
+      {q:"生日：哥哥2/14、妹妹9/3、爸爸5/20、媽媽12/1，誰最先過生日？", o:["哥哥","妹妹","爸爸"], a:0, e:"2月14日最早。"}
+    ],
+    chal:[
+      {q:"小華4月10日生日，小明10月4日生日，誰先過生日？", o:["小華","小明","一樣"], a:0, e:"4月比10月早，小華先。"},
+      {q:"今天8月10日，誰的生日「已經過了」？（美美5/20、安安9/1、樂樂11/8）", o:["美美","安安","樂樂"], a:0, e:"5月20日在8月10日之前。"},
+      {q:"生日先後：春春1/15、夏夏7/8、秋秋7/20、冬冬11/3，第三個過生日的是？", o:["秋秋","夏夏","冬冬"], a:0, e:"順序1/15、7/8、7/20、11/3，第三是秋秋。"},
+      {q:"5月1日是星期四，5月第一個星期五是幾日？", o:["5月2日","5月1日","5月3日"], a:0, e:"星期四隔天是星期五＝2日。"},
+      {q:"看月曆，9月30日是星期幾？（自己在月曆上找找看）", vis:{type:"calendar",month:9,first:1,days:30}, o:["星期二","星期一","星期三"], a:0, e:"在月曆上找到30，往上看那一欄是星期二。"},
+      {q:"明天是7月8日星期三，今天是幾月幾日星期幾？", o:["7月7日星期二","7月9日星期四","7月7日星期三"], a:0, e:"今天＝明天前一天＝7日星期二。"}
+    ]
+  }
+}
+};
+/* =========================================================
+   圖像題庫（月曆 / 錢幣 / 積木 / 應用題圖卡）
+   ========================================================= */
+const VIS = {
+math:{
+  cal:{
+    basic:[
+      {q:"看月曆，7月8日是星期幾？", vis:{type:"calendar",month:7,first:2,days:31,marks:[8]}, o:["星期二","星期三","星期一"], a:0, e:"找到8，往上看就是星期二。"},
+      {q:"看月曆，7月1日是星期幾？", vis:{type:"calendar",month:7,first:2,days:31,marks:[1]}, o:["星期二","星期一","星期三"], a:0, e:"1在星期二那一欄。"},
+      {q:"看月曆，這個月一共有幾天？", vis:{type:"calendar",month:7,first:2,days:31}, o:["31天","30天","28天"], a:0, e:"最後一格是31。"}
+    ],
+    adv:[
+      {q:"看月曆，這個月有幾個星期三？", vis:{type:"calendar",month:7,first:2,days:31}, o:["5個","4個","6個"], a:0, e:"星期三是2、9、16、23、30，共5個。"},
+      {q:"看月曆，這個月第二個星期五是幾日？", vis:{type:"calendar",month:7,first:2,days:31,marks:[4,11,18,25]}, o:["11日","4日","18日"], a:0, e:"星期五是4、11、18、25，第二個是11日。"},
+      {q:"看月曆，7月15日是星期幾？", vis:{type:"calendar",month:7,first:2,days:31,marks:[15]}, o:["星期二","星期三","星期一"], a:0, e:"15在星期二那一欄。"}
+    ],
+    chal:[
+      {q:"看月曆，這個月的最後一天是星期幾？", vis:{type:"calendar",month:7,first:2,days:31,marks:[31]}, o:["星期四","星期三","星期五"], a:0, e:"31日在星期四。"},
+      {q:"看月曆，小明每個星期六上游泳課，這個月要上幾次？", vis:{type:"calendar",month:7,first:2,days:31,marks:[5,12,19,26]}, o:["4次","5次","3次"], a:0, e:"星期六是5、12、19、26，共4次。"},
+      {q:"看月曆，今天是7月18日，3天後是幾日、星期幾？", vis:{type:"calendar",month:7,first:2,days:31,marks:[18]}, o:["7月21日星期一","7月20日星期日","7月21日星期二"], a:0, e:"18＋3＝21，21日是星期一。"}
+    ]
+  },
+  money:{
+    basic:[
+      {q:"數數看，一共多少元？", vis:{type:"coins",coins:[10,10,10,5,5]}, o:["40元","35元","45元"], a:0, e:"30＋10＝40元。"},
+      {q:"數數看，一共多少元？", vis:{type:"coins",coins:[50,10,5]}, o:["65元","56元","60元"], a:0, e:"50＋10＋5＝65元。"},
+      {q:"數數看，一共多少元？", vis:{type:"coins",coins:[10,10,10,10]}, o:["40元","14元","44元"], a:0, e:"4個10＝40元。"}
+    ],
+    adv:[
+      {q:"數數看，一共多少元？", vis:{type:"coins",coins:[50,10,10,5,1,1]}, o:["77元","76元","67元"], a:0, e:"50＋20＋5＋2＝77元。"},
+      {q:"數數看，一共多少元？", vis:{type:"coins",coins:[10,5,5,1,1,1]}, o:["23元","21元","30元"], a:0, e:"10＋10＋3＝23元。"},
+      {q:"數數看，一共多少元？", vis:{type:"coins",coins:[50,50]}, o:["100元","55元","150元"], a:0, e:"50＋50＝100元。"}
+    ],
+    chal:[
+      {q:"數數看，一共多少元？", vis:{type:"coins",coins:[50,10,10,10,5,1,1,1,1]}, o:["89元","88元","79元"], a:0, e:"50＋30＋5＋4＝89元。"},
+      {q:"數數看，一共多少元？", vis:{type:"coins",coins:[50,5,1,1,1,1,1]}, o:["60元","57元","65元"], a:0, e:"50＋5＋5＝60元。"},
+      {q:"數數看，一共多少元？", vis:{type:"coins",coins:[10,10,10,10,10,10]}, o:["60元","16元","66元"], a:0, e:"6個10＝60元。"}
+    ]
+  },
+  place:{
+    basic:[
+      {q:"看圖，一共是多少？（一條是10，一個是1）", vis:{type:"blocks",tens:4,ones:3}, o:["43","34","7"], a:0, e:"4條是40，再加3個＝43。"},
+      {q:"看圖，一共是多少？", vis:{type:"blocks",tens:5,ones:0}, o:["50","5","55"], a:0, e:"5條是50。"},
+      {q:"看圖，一共是多少？", vis:{type:"blocks",tens:2,ones:6}, o:["26","62","8"], a:0, e:"2條是20，再加6個＝26。"}
+    ],
+    adv:[
+      {q:"看圖，有3條和12個，合起來是多少？", vis:{type:"blocks",tens:3,ones:12}, o:["42","32","312"], a:0, e:"30＋12＝42。"},
+      {q:"看圖，一共是多少？（先看幾條，再看幾個）", vis:{type:"blocks",tens:6,ones:4}, o:["64","46","10"], a:0, e:"6條是60，再加4個＝64。"},
+      {q:"看圖，有4條和15個，合起來是多少？", vis:{type:"blocks",tens:4,ones:15}, o:["55","45","19"], a:0, e:"40＋15＝55。"}
+    ]
+  },
+  count:{
+    basic:[
+      {q:"看圖數數看，一共是多少？", vis:{type:"blocks",tens:7,ones:0}, o:["70","7","17"], a:0, e:"7條是70。"},
+      {q:"看圖數數看，一共是多少？", vis:{type:"blocks",tens:3,ones:8}, o:["38","83","11"], a:0, e:"30＋8＝38。"}
+    ],
+    adv:[
+      {q:"看圖，有4條和12個，合起來是多少？", vis:{type:"blocks",tens:4,ones:12}, o:["52","42","412"], a:0, e:"40＋12＝52。"},
+      {q:"看圖，一共是多少？", vis:{type:"blocks",tens:8,ones:5}, o:["85","58","13"], a:0, e:"80＋5＝85。"}
+    ]
+  },
+  word:{
+    basic:[
+      {q:"盤子上有5顆蘋果，吃掉2顆，還剩幾顆？", vis:{type:"pics",rows:[{icon:"🍎",n:5}],note:"吃掉 2 顆"}, o:["3顆","7顆","5顆"], a:0, e:"5−2＝3顆。"},
+      {q:"魚缸裡有4條魚，又放進3條，現在有幾條？", vis:{type:"pics",rows:[{icon:"🐟",n:4},{icon:"🐠",n:3}]}, o:["7條","1條","4條"], a:0, e:"4＋3＝7條。"},
+      {q:"有8塊餅乾，分給朋友3塊，還剩幾塊？", vis:{type:"pics",rows:[{icon:"🍪",n:8}],note:"分出去 3 塊"}, o:["5塊","11塊","8塊"], a:0, e:"8−3＝5塊。"},
+      {q:"停車場有6輛車，又開來2輛，現在有幾輛？", vis:{type:"pics",rows:[{icon:"🚗",n:6},{icon:"🚙",n:2}]}, o:["8輛","4輛","6輛"], a:0, e:"6＋2＝8輛。"},
+      {q:"牆上有9顆星星貼紙，撕掉4顆，還剩幾顆？", vis:{type:"pics",rows:[{icon:"⭐",n:9}],note:"撕掉 4 顆"}, o:["5顆","13顆","9顆"], a:0, e:"9−4＝5顆。"},
+      {q:"池塘有7隻鴨子，游走3隻，還剩幾隻？", vis:{type:"pics",rows:[{icon:"🦆",n:7}],note:"游走 3 隻"}, o:["4隻","10隻","7隻"], a:0, e:"7−3＝4隻。"}
+    ],
+    adv:[
+      {q:"花園裡有6朵紅花和7朵黃花，一共有幾朵花？", vis:{type:"pics",rows:[{icon:"🌹",n:6},{icon:"🌼",n:7}]}, o:["13朵","1朵","12朵"], a:0, e:"6＋7＝13朵。"},
+      {q:"籃子裡有12顆橘子，送給鄰居5顆，還剩幾顆？", vis:{type:"pics",rows:[{icon:"🍊",n:12}],note:"送出 5 顆"}, o:["7顆","17顆","12顆"], a:0, e:"12−5＝7顆。"},
+      {q:"樹上有10隻小鳥，飛走4隻，又飛來6隻，現在有幾隻？", vis:{type:"pics",rows:[{icon:"🐦",n:10}],note:"飛走 4 隻，又飛來 6 隻"}, o:["12隻","8隻","20隻"], a:0, e:"10−4＝6，6＋6＝12隻。"},
+      {q:"小明有8顆糖，妹妹有6顆糖，兩人一共有幾顆？", vis:{type:"pics",rows:[{icon:"🍬",n:8},{icon:"🍭",n:6}]}, o:["14顆","2顆","12顆"], a:0, e:"8＋6＝14顆。"}
+    ]
+  }
+}
+};
+/* 把附加題庫（文字 + 圖像）併入 BANK（依單元 id）*/
+function mergeBank(extraBank){
+  for(const subj in extraBank){
+    if(!BANK[subj]) continue;
+    BANK[subj].units.forEach(u=>{
+      const extra = extraBank[subj][u.id];
+      if(!extra) return;
+      ["basic","adv","chal"].forEach(lv=>{ if(extra[lv]) u.levels[lv].push(...extra[lv]); });
+    });
+  }
+}
+mergeBank(MORE);
+mergeBank(VIS);
+
+/* 易混淆量詞加強：道/座、顆/棵 */
+const MORE2 = { chinese:{ qc:{
+  basic:[
+    {q:"一（　）彩虹", o:["道","座","顆"], a:0, e:"彩虹、光、牆用「道」：一道彩虹。"},
+    {q:"一（　）城市", o:["座","道","顆"], a:0, e:"城市、山、橋、房子用「座」：一座城市。"},
+    {q:"一（　）大樹", o:["棵","顆","枝"], a:0, e:"樹木、植物用「棵」：一棵大樹。"},
+    {q:"一（　）蘋果", o:["顆","棵","張"], a:0, e:"圓圓的東西用「顆」：一顆蘋果。"},
+    {q:"一（　）高山", o:["座","道","張"], a:0, e:"山用「座」：一座高山。"},
+    {q:"一（　）星星", o:["顆","棵","道"], a:0, e:"星星用「顆」：一顆星星。"}
+  ],
+  adv:[
+    {q:"一（　）橋", o:["座","道","條"], a:0, e:"橋用「座」：一座橋。"},
+    {q:"一（　）光", o:["道","座","顆"], a:0, e:"光、彩虹用「道」：一道光。"},
+    {q:"一（　）大白菜", o:["棵","顆","把"], a:0, e:"蔬菜、植物用「棵」：一棵大白菜。"},
+    {q:"一（　）糖果", o:["顆","棵","枝"], a:0, e:"圓圓小小的用「顆」：一顆糖果。"},
+    {q:"一（　）牆", o:["道","座","張"], a:0, e:"牆用「道」：一道牆。"},
+    {q:"一（　）小草", o:["棵","顆","片"], a:0, e:"草是植物，用「棵」：一棵小草。"}
+  ],
+  chal:[
+    {q:"哪一個「正確」？", o:["一座山","一道山","一顆山"], a:0, e:"山用「座」：一座山。"},
+    {q:"哪一個「正確」？", o:["一道彩虹","一座彩虹","一顆彩虹"], a:0, e:"彩虹用「道」：一道彩虹。"},
+    {q:"哪一個「正確」？", o:["一棵樹","一顆樹","一座樹"], a:0, e:"樹木用「棵」：一棵樹。"},
+    {q:"哪一個「正確」？", o:["一顆葡萄","一棵葡萄","一座葡萄"], a:0, e:"圓的水果用「顆」：一顆葡萄。"},
+    {q:"「一（　）彩虹、一（　）城市」依序要填？", o:["道、座","座、道","道、道"], a:0, e:"一道彩虹、一座城市。"},
+    {q:"「一（　）珍珠、一（　）大樹」依序要填？", o:["顆、棵","棵、顆","顆、顆"], a:0, e:"一顆珍珠（圓）、一棵大樹（植物）。"}
+  ]
+} } };
+mergeBank(MORE2);
+
+/* 標點符號：頓號加強 */
+const MORE3 = { chinese:{ punc:{
+  basic:[
+    {q:"分開好幾樣東西時，中間要用哪個標點？", o:["、（頓號）","。（句號）","？（問號）"], a:0, e:"並列的東西中間用頓號。"},
+    {q:"「我會跑（　）跳（　）走路。」括號要填？", o:["、、","。。","？？"], a:0, e:"並列動作之間用頓號。"},
+    {q:"「桌上有鉛筆（　）橡皮擦和尺。」括號填？", o:["、","。","！"], a:0, e:"並列名詞用頓號。"}
+  ],
+  adv:[
+    {q:"下面哪一句的頓號「用對了」？", o:["我喜歡紅色、黃色和綠色。","我喜歡紅色。黃色和綠色。","我喜歡紅色，黃色和綠色、"], a:0, e:"並列詞語之間用頓號。"},
+    {q:"「動物園有獅子（　）老虎（　）大象。」括號依序填？", o:["、、","，，","。。"], a:0, e:"連續並列都用頓號。"}
+  ],
+  chal:[
+    {q:"頓號（、）和逗號（，）有什麼不同？", o:["頓號分開並列的詞，逗號是句子中停頓","兩個完全一樣","頓號放在句子最後面"], a:0, e:"頓號分開並列的東西，逗號用在句子中間停頓。"},
+    {q:"「我買了蘋果（　）香蕉，弟弟很開心（　）」依序填？", o:["、！","，。","。、"], a:0, e:"蘋果、香蕉用頓號；開心用驚嘆號。"}
+  ]
+} } };
+mergeBank(MORE3);
+
+/* 時間與日曆：週次推理 + 粗心陷阱題（訓練看清楚題目）*/
+const MORE4 = { math:{ cal:{
+  basic:[
+    {q:"星期一到星期五要上學，一個星期要上學幾天？", o:["5天","7天","2天"], a:0, e:"星期一、二、三、四、五，共5天。"},
+    {q:"星期六、星期日不用上學，一個星期有幾天放假？", o:["2天","1天","5天"], a:0, e:"星期六和星期日，共2天。"},
+    {q:"一個星期有 7 天，其中『星期二』有幾天？", o:["1天","2天","7天"], a:0, e:"每個星期幾在一個星期裡都只出現一次，所以星期二只有1天。"},
+    {q:"今天是星期四，明天是星期幾？", o:["星期五","星期三","星期六"], a:0, e:"星期四的下一天是星期五。"},
+    {q:"🔍看清楚：昨天是5月30日，請問昨天是幾月幾日？", o:["5月30日","5月29日","5月31日"], a:0, e:"題目已經說『昨天是5月30日』，問的就是昨天，答案就是5月30日！不要一看到「昨天」就減1。"},
+    {q:"🔍看清楚：今天是8月10日，請問今天是幾號？", o:["10號","11號","9號"], a:0, e:"題目說今天是8月10日，今天當然就是10號。"}
+  ],
+  adv:[
+    {q:"小華每星期三、星期五要練琴，一個星期練幾次？", o:["2次","3次","5次"], a:0, e:"星期三和星期五，共2次。"},
+    {q:"今天是星期五，3天後是星期幾？", o:["星期一","星期日","星期二"], a:0, e:"五→六→日→一，3天後是星期一。"},
+    {q:"🔍看清楚：明天是3月8日星期五，請問明天是星期幾？", o:["星期五","星期四","星期六"], a:0, e:"題目已經說明天是星期五，照著答就好，別被『明天』騙了。"},
+    {q:"今天是星期日，昨天是星期幾？", o:["星期六","星期一","星期日"], a:0, e:"星期日的前一天是星期六。"},
+    {q:"妹妹每星期六去學游泳，這個月有4個星期六，這個月去幾次？", o:["4次","6次","1次"], a:0, e:"4個星期六＝去4次。"},
+    {q:"🔍看清楚：媽媽說後天是9月17日，請問後天是幾月幾日？", o:["9月17日","9月15日","9月19日"], a:0, e:"題目直接說後天是9月17日，照著答就好。"}
+  ],
+  chal:[
+    {q:"看月曆，小明每星期三上鋼琴課，這個月要上幾次？", vis:{type:"calendar",month:7,first:2,days:31,marks:[2,9,16,23,30]}, o:["5次","4次","3次"], a:0, e:"星期三是2、9、16、23、30，共5次。"},
+    {q:"看月曆，小明7月8日（星期二）上鋼琴課，下一次（下個星期二）是7月幾日？", vis:{type:"calendar",month:7,first:2,days:31,marks:[8,15]}, o:["7月15日","7月9日","7月22日"], a:0, e:"下一個星期二是8＋7＝15日。"},
+    {q:"看月曆，這個月一共有幾個星期日？", vis:{type:"calendar",month:7,first:2,days:31,marks:[6,13,20,27]}, o:["4個","5個","3個"], a:0, e:"星期日是6、13、20、27，共4個。"},
+    {q:"🔍看清楚：題目說『前天是星期一』，請問前天是星期幾？", o:["星期一","星期日","星期三"], a:0, e:"問的就是前天，題目已經告訴你前天是星期一了。"},
+    {q:"🔍看清楚：妹妹的生日是12月25日，請問妹妹幾月幾日生日？", o:["12月25日","12月24日","12月26日"], a:0, e:"題目已經說了，是12月25日。"},
+    {q:"今天是星期六，再過一個星期（7天）是星期幾？", o:["星期六","星期日","星期五"], a:0, e:"過7天又回到同一個星期幾，還是星期六。"}
+  ]
+} } };
+mergeBank(MORE4);
+
+/* 應用題：排排站／第幾個（陷阱：別忘了算自己那一個）*/
+const MORE5 = { math:{ word:{
+  basic:[
+    {q:"我有1朵紅花，左邊有3朵，右邊有4朵，一共有幾朵？", vis:{type:"pics",rows:[{text:"🌷🌷🌷🌹🌻🌻🌻🌻"}],note:"🌹是我的花　左邊🌷3朵、右邊🌻4朵"}, o:["8朵","7朵","9朵"], a:0, e:"別忘了算自己那1朵！　3＋1＋4＝8朵。"},
+    {q:"小明排隊，前面有3人，後面有4人，這一排共有幾人？", vis:{type:"pics",rows:[{text:"🧒🧒🧒😀🧒🧒🧒🧒"}],note:"😀是小明　前面3人、後面4人"}, o:["8人","7人","9人"], a:0, e:"別忘了算小明自己！　3＋4＋1＝8人。"},
+    {q:"停車場一排車，我的車左邊有2輛，右邊有3輛，這一排共有幾輛？", vis:{type:"pics",rows:[{text:"🚗🚗🚙🚗🚗🚗"}],note:"🚙是我的車　左邊2輛、右邊3輛"}, o:["6輛","5輛","7輛"], a:0, e:"加上自己的車：2＋3＋1＝6輛。"}
+  ],
+  adv:[
+    {q:"小華排隊，從前面數他是第5個，他後面還有3個人，這一排共有幾人？", o:["8人","7人","9人"], a:0, e:"他是第5個（前面含他共5人），再加後面3人＝8人。"},
+    {q:"一排椅子，紅椅子左邊有6張，右邊有2張，連紅椅子一共有幾張？", o:["9張","8張","6張"], a:0, e:"別忘了紅椅子！　6＋2＋1＝9張。"},
+    {q:"排隊買票，小明前面有6個人，小明是第幾個？", o:["第7個","第6個","第8個"], a:0, e:"前面6人，加上自己就是第7個。"}
+  ],
+  chal:[
+    {q:"公車一排座位，我坐中間，左邊坐了4人，右邊坐了3人，這一排共坐幾人？", o:["8人","7人","9人"], a:0, e:"別忘了自己！　4＋3＋1＝8人。"},
+    {q:"小朋友排成一排，小華前面有5人，後面有4人，全部共有幾人？", o:["10人","9人","11人"], a:0, e:"5＋4＋1（小華自己）＝10人。"},
+    {q:"一排球，紅球從左邊數是第4個，從右邊數是第3個，這一排共有幾個球？", vis:{type:"pics",rows:[{text:"⚪⚪⚪🔴⚪⚪"}],note:"🔴紅球：左邊數第4個、右邊數第3個"}, o:["6個","7個","5個"], a:0, e:"紅球被數了兩次，4＋3－1＝6個。"}
+  ]
+} } };
+mergeBank(MORE5);
+
+/* 應用題：比較型（比多、比少、相差 → 練習判斷加或減）*/
+const MORE6 = { math:{ word:{
+  basic:[
+    {q:"紅花有6朵，黃花有4朵，紅花比黃花多幾朵？", vis:{type:"pics",rows:[{icon:"🌹",n:6},{icon:"🌼",n:4}]}, o:["2朵","10朵","4朵"], a:0, e:"比多少用減法：6−4＝2朵。"},
+    {q:"小明有7枝鉛筆，小華有5枝，小華比小明少幾枝？", vis:{type:"pics",rows:[{icon:"✏️",n:7},{icon:"🖊️",n:5}]}, o:["2枝","12枝","5枝"], a:0, e:"比少也用減法：7−5＝2枝。"},
+    {q:"哥哥有8顆糖，弟弟有5顆，哥哥比弟弟多幾顆？", vis:{type:"pics",rows:[{icon:"🍬",n:8},{icon:"🍭",n:5}]}, o:["3顆","13顆","5顆"], a:0, e:"8−5＝3顆。"},
+    {q:"停車場汽車有9輛，機車有6輛，汽車比機車多幾輛？", o:["3輛","15輛","6輛"], a:0, e:"9−6＝3輛。"},
+    {q:"貓有4隻，狗有7隻，貓比狗少幾隻？", o:["3隻","11隻","4隻"], a:0, e:"7−4＝3隻。"},
+    {q:"紅球有10個、藍球有6個，相差幾個？", o:["4個","16個","6個"], a:0, e:"相差用減法：10−6＝4個。"}
+  ],
+  adv:[
+    {q:"妹妹有5朵花，姊姊比妹妹多3朵，姊姊有幾朵？", o:["8朵","2朵","5朵"], a:0, e:"比較「多」→用加法：5＋3＝8朵。"},
+    {q:"小明有12元，弟弟比小明少4元，弟弟有幾元？", o:["8元","16元","12元"], a:0, e:"比較「少」→用減法：12−4＝8元。"},
+    {q:"紅筆有15枝，藍筆比紅筆多6枝，藍筆有幾枝？", o:["21枝","9枝","15枝"], a:0, e:"多→加法：15＋6＝21枝。"},
+    {q:"哥哥存了20元，弟弟比哥哥少12元，弟弟存幾元？", o:["8元","32元","20元"], a:0, e:"少→減法：20−12＝8元。"},
+    {q:"小華有14張貼紙，比小明少5張，小明有幾張？", o:["19張","9張","14張"], a:0, e:"小華比較少，小明比較多→加法：14＋5＝19張。"},
+    {q:"操場有18個男生，女生比男生多7人，女生有幾人？", o:["25人","11人","18人"], a:0, e:"多→加法：18＋7＝25人。"}
+  ],
+  chal:[
+    {q:"紅花25朵、白花18朵，要再種幾朵白花，才會和紅花一樣多？", o:["7朵","43朵","18朵"], a:0, e:"先算差：25−18＝7朵，再種7朵就一樣多。"},
+    {q:"🔍看清楚：小華比小明多15元，請問小華比小明多幾元？", o:["15元","47元","17元"], a:0, e:"題目直接說多15元，答案就是15元！看清楚問的是什麼。"},
+    {q:"姊姊24歲，妹妹比姊姊小16歲，妹妹幾歲？", o:["8歲","40歲","24歲"], a:0, e:"小→減法：24−16＝8歲。"},
+    {q:"籃子裡蘋果比橘子多9個，橘子有26個，蘋果有幾個？", o:["35個","17個","26個"], a:0, e:"多→加法：26＋9＝35個。"},
+    {q:"小華跳繩45下，小明比小華少28下，小明跳幾下？", o:["17下","73下","45下"], a:0, e:"少→減法：45−28＝17下。"},
+    {q:"紅隊30分，藍隊22分，紅隊比藍隊多幾分？", o:["8分","52分","22分"], a:0, e:"多幾分用減法：30−22＝8分。"}
+  ]
+} } };
+mergeBank(MORE6);
+
+/* 閱讀理解：短篇閱讀＋回答問題 */
+const MORE7 = { chinese:{ reading:{
+  basic:[
+    {q:"讀一讀：『下雨了，小明沒有帶傘。同學小華把自己的傘借給小明，兩個人一起撐傘回家。』請問：誰沒有帶傘？", o:["小明","小華","老師"], a:0, e:"短文說『小明沒有帶傘』。"},
+    {q:"讀一讀：『下雨了，小明沒有帶傘。同學小華把自己的傘借給小明，兩個人一起撐傘回家。』請問：小華是個怎樣的孩子？", o:["樂於助人","愛生氣","很懶惰"], a:0, e:"把傘借給別人，是樂於助人。"},
+    {q:"讀一讀：『小貓咪肚子餓了，喵喵叫。媽媽拿了一條小魚給牠吃，小貓咪開心地吃光光。』請問：小貓咪為什麼喵喵叫？", o:["肚子餓","想睡覺","在生氣"], a:0, e:"短文說牠『肚子餓了，喵喵叫』。"},
+    {q:"讀一讀：『小貓咪肚子餓了，喵喵叫。媽媽拿了一條小魚給牠吃，小貓咪開心地吃光光。』請問：媽媽給小貓咪吃什麼？", o:["小魚","餅乾","牛奶"], a:0, e:"媽媽拿了『一條小魚』。"}
+  ],
+  adv:[
+    {q:"讀一讀：『小螞蟻看見一塊大餅乾，牠一個人搬不動。於是牠回家叫來好多同伴，大家一起合力把餅乾搬回家。』請問：小螞蟻一開始為什麼搬不動？", o:["餅乾太大，牠只有一個人","牠在睡覺","牠不想搬"], a:0, e:"餅乾大、只有牠一個，所以搬不動。"},
+    {q:"讀一讀：『小螞蟻看見一塊大餅乾，牠一個人搬不動。於是牠回家叫來好多同伴，大家一起合力把餅乾搬回家。』請問：後來餅乾是怎麼搬回家的？", o:["大家一起合力搬","用車子載","丟著不管"], a:0, e:"叫來同伴，大家一起合力搬。"},
+    {q:"讀一讀：『小螞蟻看見一塊大餅乾，牠一個人搬不動。於是牠回家叫來好多同伴，大家一起合力把餅乾搬回家。』請問：這個故事告訴我們？", o:["團結合作力量大","要多吃餅乾","螞蟻很小"], a:0, e:"大家合力就能完成難事。"},
+    {q:"讀一讀：『春天到了，花園裡的花都開了。蝴蝶在花叢中飛來飛去，蜜蜂忙著採花蜜，小朋友在草地上開心地放風箏。』請問：這段在說哪一個季節？", o:["春天","冬天","秋天"], a:0, e:"開頭就說『春天到了』。"},
+    {q:"讀一讀：『春天到了，花園裡的花都開了。蝴蝶在花叢中飛來飛去，蜜蜂忙著採花蜜，小朋友在草地上開心地放風箏。』請問：蜜蜂在做什麼？", o:["採花蜜","睡覺","放風箏"], a:0, e:"短文說『蜜蜂忙著採花蜜』。"}
+  ],
+  chal:[
+    {q:"讀一讀：『小華撿到一個錢包，裡面有很多錢。他沒有占為己有，把錢包交給老師，請老師找失主。失主拿回錢包，一直跟他說謝謝。』請問：小華撿到了什麼？", o:["錢包","手機","書包"], a:0, e:"短文說『撿到一個錢包』。"},
+    {q:"讀一讀：『小華撿到一個錢包，裡面有很多錢。他沒有占為己有，把錢包交給老師，請老師找失主。失主拿回錢包，一直跟他說謝謝。』請問：小華怎麼處理撿到的錢包？", o:["交給老師找失主","自己留下來","丟掉"], a:0, e:"他把錢包交給老師找失主。"},
+    {q:"讀一讀：『小華撿到一個錢包，裡面有很多錢。他沒有占為己有，把錢包交給老師，請老師找失主。失主拿回錢包，一直跟他說謝謝。』請問：小華是個怎樣的孩子？", o:["誠實、不貪心","貪心","愛生氣"], a:0, e:"撿到錢交出來，是誠實不貪心。"},
+    {q:"讀一讀：『星期天，爸爸帶小明去爬山。山路很陡，小明爬得滿頭大汗，好幾次想放棄。爸爸鼓勵他：「快到山頂了，加油！」小明咬緊牙關，終於爬到山頂，看到美麗的風景。』請問：他們星期天去做什麼？", o:["爬山","游泳","看電影"], a:0, e:"短文說『爸爸帶小明去爬山』。"},
+    {q:"讀一讀：『星期天，爸爸帶小明去爬山。山路很陡，小明爬得滿頭大汗，好幾次想放棄。爸爸鼓勵他：「快到山頂了，加油！」小明咬緊牙關，終於爬到山頂，看到美麗的風景。』請問：小明能爬到山頂，是靠什麼？", o:["堅持不放棄","運氣好","別人背他上去"], a:0, e:"他咬緊牙關、不放棄，終於成功。"},
+    {q:"讀一讀：『星期天，爸爸帶小明去爬山。山路很陡，小明爬得滿頭大汗，好幾次想放棄。爸爸鼓勵他：「快到山頂了，加油！」小明咬緊牙關，終於爬到山頂，看到美麗的風景。』請問：爸爸怎麼幫助小明？", o:["鼓勵他加油","罵他","幫他爬"], a:0, e:"爸爸用『加油』鼓勵他。"}
+  ]
+} } };
+mergeBank(MORE7);
+
+/* 長度：直接比長短（不放測量單位，靠眼睛比）*/
+const MORE8 = { math:{ len:{
+  basic:[
+    {q:"看圖，哪一條緞帶比較長？", vis:{type:"measure",items:[{obj:"紅緞帶",kind:"ribbon",n:8,color:"#ff6b8a"},{obj:"藍緞帶",kind:"ribbon",n:4,color:"#5ec5e6"}]}, o:["紅緞帶","藍緞帶","一樣長"], a:0, e:"紅緞帶比較長，一看就知道，不用數喔！"},
+    {q:"看圖，鉛筆和吸管，哪一個比較長？", vis:{type:"measure",items:[{obj:"✏️鉛筆",kind:"pencil",n:5},{obj:"🥤吸管",kind:"straw",n:8}]}, o:["吸管","鉛筆","一樣長"], a:0, e:"吸管比較長。"},
+    {q:"看圖，哪一條繩子比較短？", vis:{type:"measure",items:[{obj:"甲繩",kind:"rope",n:7},{obj:"乙繩",kind:"rope",n:4}]}, o:["乙繩","甲繩","一樣長"], a:0, e:"乙繩比較短。"},
+    {q:"看圖，湯匙和蠟筆，哪一個比較長？", vis:{type:"measure",items:[{obj:"🥄湯匙",kind:"spoon",n:6},{obj:"🖍️蠟筆",kind:"crayon",n:4,color:"#7ed957"}]}, o:["湯匙","蠟筆","一樣長"], a:0, e:"湯匙比較長。"},
+    {q:"看圖，哪一個最長？", vis:{type:"measure",items:[{obj:"✏️鉛筆",kind:"pencil",n:5},{obj:"🥤吸管",kind:"straw",n:8},{obj:"🥄湯匙",kind:"spoon",n:4}]}, o:["吸管","鉛筆","湯匙"], a:0, e:"吸管畫得最長。"},
+    {q:"看圖，哪一條最短？", vis:{type:"measure",items:[{obj:"A線",kind:"ribbon",n:6,color:"#ff8fab"},{obj:"B線",kind:"ribbon",n:3,color:"#7ed957"},{obj:"C線",kind:"ribbon",n:8,color:"#5ec5e6"}]}, o:["B線","A線","C線"], a:0, e:"B線畫得最短。"}
+  ],
+  adv:[
+    {q:"看圖，哪一枝鉛筆比較長？（要看仔細喔）", vis:{type:"measure",items:[{obj:"甲鉛筆",kind:"pencil",n:6},{obj:"乙鉛筆",kind:"pencil",n:7}]}, o:["乙鉛筆","甲鉛筆","一樣長"], a:0, e:"乙鉛筆稍微長一點點。"},
+    {q:"看圖，哪一條緞帶最長？", vis:{type:"measure",items:[{obj:"紅緞帶",kind:"ribbon",n:7,color:"#ff6b8a"},{obj:"綠緞帶",kind:"ribbon",n:9,color:"#7ed957"},{obj:"藍緞帶",kind:"ribbon",n:5,color:"#5ec5e6"}]}, o:["綠緞帶","紅緞帶","藍緞帶"], a:0, e:"綠緞帶畫得最長。"}
+  ]
+} } };
+mergeBank(MORE8);
+
+/* 時間與日曆：兩個月曆（七月、八月）→ 訓練先看清楚是哪個月 */
+const JUL = {month:7, first:2, days:31};
+const AUG = {month:8, first:5, days:31};
+const MORE9 = { math:{ cal:{
+  adv:[
+    {q:"🔍 看清楚月份！請問 7 月 5 日是星期幾？", vis:{type:"calendars",months:[{...JUL,marks:[5]},{...AUG}]}, o:["星期六","星期二","星期日"], a:0, e:"要看『7 月』的月曆！7 月 5 日是星期六。（8 月 5 日才是星期二，別看錯月份）"},
+    {q:"🔍 看清楚月份！請問 8 月 10 日是星期幾？", vis:{type:"calendars",months:[{...JUL},{...AUG,marks:[10]}]}, o:["星期日","星期四","星期六"], a:0, e:"要看『8 月』的月曆！8 月 10 日是星期日。"},
+    {q:"看兩個月曆，7 月和 8 月各有幾天？", vis:{type:"calendars",months:[{...JUL},{...AUG}]}, o:["都是31天","7月30天","8月30天"], a:0, e:"7 月和 8 月都是 31 天。"}
+  ],
+  chal:[
+    {q:"🔍 看清楚月份！請問 7 月 20 日是星期幾？", vis:{type:"calendars",months:[{...JUL,marks:[20]},{...AUG}]}, o:["星期日","星期三","星期一"], a:0, e:"要看『7 月』！7 月 20 日是星期日。（8 月 20 日才是星期三）"},
+    {q:"🔍 看清楚月份！請問 8 月 1 日是星期幾？", vis:{type:"calendars",months:[{...JUL},{...AUG,marks:[1]}]}, o:["星期五","星期二","星期日"], a:0, e:"要看『8 月』！8 月 1 日是星期五。"},
+    {q:"🔍 暑假從 7 月放到 8 月。請問 7 月 15 日是星期幾？", vis:{type:"calendars",months:[{...JUL,marks:[15]},{...AUG}]}, o:["星期二","星期五","星期四"], a:0, e:"要看『7 月』！7 月 15 日是星期二。（不要看成 8 月 15 日的星期五）"}
+  ]
+} } };
+mergeBank(MORE9);
+
+/* 考卷原始選擇題（直接用你給的 10 份歷屆考卷）*/
+BANK.chinese.units.push({id:"examC", name:"考卷選擇題", emoji:"📄", hot:true, levels:{
+  basic:[
+    {q:"哪兩個語詞「意思相近」？", o:["喜歡／喜愛","很久／不久","長大／長度"], a:0, e:"喜歡和喜愛意思最接近。"},
+    {q:"「美美唱了一首歌，□□表演跳舞。」□□填什麼最適合？", o:["還要","還好","還是"], a:0, e:"又做一件事，用「還要」。"},
+    {q:"下面哪一個字的部首跟「界」一樣？", o:["當","分","井"], a:0, e:"界、當都是「田」部。"},
+    {q:"下面哪一個字「自己就是部首」？", o:["見","半","世"], a:0, e:"見自己就是部首。"},
+    {q:"「爸爸先看食譜，□□開始做蛋糕。」□□填什麼？", o:["然後","不止","只是"], a:0, e:"先看再做，用「然後」。"},
+    {q:"阿公買多多給乖孫，乖孫說：「阿公□真好！」□填什麼？", o:["您","你","我"], a:0, e:"對長輩要用「您」。"}
+  ],
+  adv:[
+    {q:"「教室裡□□班長在看書，其他人都跑出去了。」□□填什麼？", o:["除了","可是","然後"], a:0, e:"只剩班長，用「除了」。"},
+    {q:"「我□□想提醒你，你卻以為我在罵你。」□□填什麼？", o:["只是","只會","只要"], a:0, e:"本意單純，用「只是」。"},
+    {q:"下面哪一個「分」的讀音和其他不一樣？", o:["分數","分開","分工"], a:0, e:"分數念ㄈㄣˋ，其他念ㄈㄣ。"},
+    {q:"下面哪一個「漂」念ㄆㄧㄠˋ（第四聲）？", o:["漂亮","漂浮","漂白"], a:0, e:"漂亮念ㄆㄧㄠˋ；漂浮ㄆㄧㄠ、漂白ㄆㄧㄠˇ。"},
+    {q:"哪一個語詞用來比喻「見識淺又自大的人」？", o:["井底之蛙","人見人愛","大風大浪"], a:0, e:"只看到井口，比喻見識淺。"},
+    {q:"「鉛筆盒裡不止兩塊橡皮擦」，裡面橡皮擦可能有幾塊？", o:["三塊","兩塊","一塊"], a:0, e:"「不止兩塊」表示比兩塊多。"}
+  ],
+  chal:[
+    {q:"〈快樂不止一半〉裡，哪兩隻動物一起種田？", o:["羊和小豬","小豬和兔子","羊和兔子"], a:0, e:"是羊和小豬一起種田。"},
+    {q:"〈快樂不止一半〉為什麼「一起分享，快樂不止一半」？", o:["和朋友分享，心裡更開心","快樂被分走變少","怕對方不開心"], a:0, e:"分享讓快樂更多。"},
+    {q:"〈吃星星的小鴨子〉小鴨子其實把什麼吃進肚子裡？", o:["池水","星星","蚯蚓"], a:0, e:"喝了映著星星的池水。"},
+    {q:"〈井裡的小青蛙〉小青蛙會說大話，是因為？", o:["沒見過井外的世界","食量很大","愛開玩笑"], a:0, e:"沒看過外面，以為井口就是整個世界。"},
+    {q:"〈張奶奶的寶貝〉張奶奶的寶貝是什麼？", o:["花園裡的花草","學校的小朋友","樹上的松鼠"], a:0, e:"是她用心照顧的花草。"},
+    {q:"〈給松鼠的卡片〉小果子為什麼寫卡片感謝松鼠？", o:["喜歡松鼠給他的新家","松鼠幫他澆水","松鼠很漂亮"], a:0, e:"因為喜歡松鼠給的新家。"}
+  ]
+}});
+BANK.math.units.push({id:"examM", name:"考卷選擇題", emoji:"📄", hot:true, levels:{
+  basic:[
+    {q:"「43」的「4」在哪一位？", o:["十位","個位","百位"], a:0, e:"4在十位，表示40。"},
+    {q:"「89」表示有幾個十和幾個一？", o:["8個十9個一","9個十8個一","9個一"], a:0, e:"89＝8個十＋9個一。"},
+    {q:"看圖，撲滿裡的錢一共多少元？", vis:{type:"coins",coins:[10,10,5,5,5,1,1]}, o:["37元","36元","47元"], a:0, e:"20＋15＋2＝37元。"},
+    {q:"今天是2月13日，昨天是2月幾日？", o:["12日","11日","14日"], a:0, e:"昨天＝前一天＝12日。"}
+  ],
+  adv:[
+    {q:"5個十和14個一合起來是多少？", o:["64","54","14"], a:0, e:"50＋14＝64。"},
+    {q:"買37元的紅豆湯，用10元付，最少要付幾個10元才夠？", o:["4個","3個","7個"], a:0, e:"4個10＝40≥37，3個只有30不夠。"},
+    {q:"看圖，這些錢一共多少元？", vis:{type:"coins",coins:[50,10,10,10,1,1,1,1]}, o:["84元","83元","74元"], a:0, e:"50＋30＋4＝84元。"}
+  ],
+  chal:[
+    {q:"把 88、49、100、70 從大到小排，正確的是？", o:["100、88、70、49","49、70、88、100","100、70、88、49"], a:0, e:"100最大、49最小。"},
+    {q:"有一個數比50大、比65小，十位數字加個位數字是10，而且兩個數字不一樣，這個數是？", o:["64","55","46"], a:0, e:"64：6＋4＝10，且在50和65之間。"}
+  ]
+}});
+
+/* =========================================================
+   互動邏輯
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const DIFF = {basic:["🌱 基礎","db-basic"], adv:["🔥 進階","db-adv"], chal:["🏆 挑戰","db-chal"]};
+const PRAISE = ["太棒了！","答對了！","好厲害！","你好聰明！","完全正確！","給你一個讚！","真的很棒！"];
+const CHEER  = ["沒關係，再想想 💪","差一點點！下次一定行","不要怕，慢慢來","錯了才會更厲害喔","加油，你可以的！"];
+
+let state = {subject:"chinese", unit:null, qlist:[], idx:0, correct:0, answered:false};
+let soundOn = true;
+try{ if(localStorage.getItem('snd') === '0') soundOn = false; }catch(e){}
+
+/* ---- 音效（用瀏覽器內建，不需要外部檔案）---- */
+let actx = null;
+function beep(type){
+  if(!soundOn) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if(type==="good"){
+      [660,880,1175].forEach((f,i)=>tone(f,i*0.09,0.1,"triangle"));
+    }else{
+      tone(200,0,0.18,"sawtooth"); tone(160,0.1,0.2,"sawtooth");
+    }
+  }catch(e){}
+}
+function tone(freq,delay,dur,wave){
+  const o=actx.createOscillator(), g=actx.createGain();
+  o.type=wave; o.frequency.value=freq;
+  o.connect(g); g.connect(actx.destination);
+  const t=actx.currentTime+delay;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.25,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.start(t); o.stop(t+dur+0.02);
+}
+
+/* ---- 畫面切換 ---- */
+function show(screen){
+  ["screenUnits","screenQuiz","screenResult"].forEach(s=>$(s).classList.add("hide"));
+  $(screen).classList.remove("hide");
+  window.scrollTo(0,0);
+}
+
+/* ---- 分頁（國語 / 數學）---- */
+function setSubject(sub){
+  state.subject = sub;
+  $("tabChinese").classList.toggle("off", sub!=="chinese");
+  $("tabMath").classList.toggle("off", sub!=="math");
+  renderUnits();
+  show("screenUnits");
+}
+$("tabChinese").onclick = ()=>setSubject("chinese");
+$("tabMath").onclick = ()=>setSubject("math");
+
+/* ---- 單元卡片 ---- */
+function renderUnits(){
+  const data = BANK[state.subject];
+  $("unitsTitle").textContent = (state.subject==="chinese"?"📖 ":"🔢 ") + "選一個單元來練習";
+  const grid = $("unitsGrid");
+  grid.innerHTML = "";
+  data.units.forEach(u=>{
+    const total = u.levels.basic.length + u.levels.adv.length + u.levels.chal.length;
+    const b = document.createElement("button");
+    b.className = "ucard" + (u.hot?" hot":"") + (u.pen?" pen":"");
+    const sub = u.pen ? "用筆寫寫看・每次隨機出題" : "每次隨機抽題練習";
+    b.innerHTML = `<div class="emoji">${u.emoji}</div>
+       <div class="uname">${u.name}</div>
+       <div class="ucount">題庫 ${total} 題・${sub}</div>`;
+    b.onclick = ()=>startUnit(u);
+    grid.appendChild(b);
+  });
+}
+
+/* ---- 開始答題（基礎+進階+挑戰 合在一起，由易到難）---- */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+/* =========================================================
+   隨機出題引擎：計算類數學每次都生成全新題目，無限練習
+   ========================================================= */
+function rnd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function mcq(q, ans, distractors, e, lv, fmt, vis){
+  fmt = fmt || (x=>""+x);
+  const set=[ans];
+  for(const d of distractors){ if(set.length>=3) break; if(d!==ans && d>=0 && set.indexOf(d)<0) set.push(d); }
+  let pad=1;
+  while(set.length<3){ const c=ans+pad; if(c>=0 && set.indexOf(c)<0) set.push(c); pad = (pad>0)? -pad : (1-pad); }
+  return {lv:lv||'adv', q, o:set.map(fmt), a:0, e, vis};
+}
+const GEN = {
+  add: ()=>Array.from({length:8},()=>{
+    const a=rnd(11,79), b=rnd(4, Math.min(20, 98-a)), ans=a+b;
+    return mcq(`${a} ＋ ${b} ＝ ？`, ans, [(ans+10<=99?ans+10:ans-10), ans+pick([-2,-1,1,2])], `${a}＋${b}＝${ans}。`, Math.random()<0.4?'chal':'adv');
+  }),
+  sub: ()=>Array.from({length:8},()=>{
+    const a=rnd(22,99), b=rnd(4, Math.min(40,a-1)), ans=a-b;
+    return mcq(`${a} − ${b} ＝ ？`, ans, [(ans+10<=99?ans+10:Math.max(ans-10,0)), ans+pick([-2,-1,1,2])], `${a}−${b}＝${ans}。`, Math.random()<0.4?'chal':'adv');
+  }),
+  compare: ()=>Array.from({length:6},()=>{
+    const s=new Set(); while(s.size<3) s.add(rnd(11,99)); const nums=[...s];
+    const askMax=Math.random()<0.5, ans=askMax?Math.max(...nums):Math.min(...nums), others=nums.filter(x=>x!==ans);
+    return {lv:'adv', q:`哪一個數${askMax?'最大':'最小'}？`, o:[ans,others[0],others[1]].map(String), a:0, e:`${ans} ${askMax?'最大':'最小'}。`};
+  }),
+  place: ()=>Array.from({length:6},()=>{
+    const t=rnd(1,9), o=rnd(1,9), num=t*10+o;
+    return mcq(`${t} 個十和 ${o} 個一，合起來是多少？`, num, [o*10+t, (num+10<=99?num+10:num-10)], `${t*10}＋${o}＝${num}。`);
+  }),
+  seq: ()=>Array.from({length:6},()=>{
+    const step=pick([1,2,5,10]), dir=pick([1,-1]);
+    const start = dir>0 ? rnd(2, Math.max(3,85-step*3)) : rnd(step*3+2, 98);
+    const v=[start, start+step*dir, start+2*step*dir, start+3*step*dir], ans=v[3];
+    return mcq(`找規律：${v[0]}、${v[1]}、${v[2]}、（　）下一個是多少？`, ans, [ans+step, Math.max(ans-step,0)], `每次${dir>0?'加':'減'}${step}，所以是 ${ans}。`);
+  }),
+  money: ()=>Array.from({length:6},()=>{
+    const coins=[]; let sum=0; const k=rnd(3,6);
+    for(let i=0;i<k;i++){ const c=pick([50,10,10,10,5,5,1,1]); coins.push(c); sum+=c; }
+    coins.sort((a,b)=>b-a);
+    return mcq("數數看，一共多少元？", sum, [sum+pick([-10,10,5]), sum+pick([-2,-1,1,2])], `全部加起來是 ${sum} 元。`, 'adv', x=>x+"元", {type:"coins",coins});
+  }),
+  word: ()=>{
+    const T=[
+      ()=>{const a=rnd(20,60),b=rnd(5,30);return{q:`小明有 ${a} 顆糖，又買了 ${b} 顆，現在有幾顆？`,ans:a+b,e:`${a}＋${b}＝${a+b}。`,f:x=>x+"顆"};},
+      ()=>{const a=rnd(30,90),b=rnd(5,a-10);return{q:`書架上有 ${a} 本書，借走 ${b} 本，還剩幾本？`,ans:a-b,e:`${a}−${b}＝${a-b}。`,f:x=>x+"本"};},
+      ()=>{const a=rnd(25,70),b=rnd(5,Math.min(a-5,30));return{q:`紅花有 ${a} 朵，比白花多 ${b} 朵，白花有幾朵？`,ans:a-b,e:`比較多→用減：${a}−${b}＝${a-b}。`,f:x=>x+"朵"};},
+      ()=>{const a=rnd(20,60),b=rnd(5,30);return{q:`哥哥有 ${a} 元，弟弟比哥哥多 ${b} 元，弟弟有幾元？`,ans:a+b,e:`比較多→用加：${a}＋${b}＝${a+b}。`,f:x=>x+"元"};},
+      ()=>{const a=rnd(30,80),b=rnd(5,Math.min(a-10,40));return{q:`停車場有 ${a} 輛車，開走 ${b} 輛，還剩幾輛？`,ans:a-b,e:`${a}−${b}＝${a-b}。`,f:x=>x+"輛"};},
+      ()=>{const a=rnd(10,40),b=rnd(10,40);return{q:`男生 ${a} 人，女生 ${b} 人，全班共幾人？`,ans:a+b,e:`${a}＋${b}＝${a+b}。`,f:x=>x+"人"};},
+      ()=>{const a=rnd(20,60),b=rnd(5,Math.min(a-5,40));return{q:`媽媽做了 ${a} 個麵包，賣掉 ${b} 個，還剩幾個？`,ans:a-b,e:`${a}−${b}＝${a-b}。`,f:x=>x+"個"};},
+    ];
+    return Array.from({length:8},()=>{ const t=pick(T)(); return mcq(t.q, t.ans, [t.ans+pick([-10,10]), t.ans+pick([-2,-1,1,2])], t.e, Math.random()<0.4?'chal':'adv', t.f); });
+  },
+  cal: ()=>{
+    const names=["小花","小明","阿龍","小華","美美","樂樂","安安","平平","小光","小雨","哥哥","姊姊","弟弟","妹妹"];
+    const ord=["","一","二","三","四"];
+    return Array.from({length:4},()=>{
+      const ppl=shuffle(names).slice(0,4);
+      const used=new Set(), dates=[];
+      while(dates.length<4){ const mo=rnd(1,12), d=rnd(1,28), key=mo*100+d; if(!used.has(key)){ used.add(key); dates.push({mo,d,key}); } }
+      const people=ppl.map((n,i)=>({n, ...dates[i]}));
+      const sorted=[...people].sort((a,b)=>a.key-b.key);
+      const list=people.map(p=>`${p.n} ${p.mo}/${p.d}`).join("、");
+      const kind=pick(['first','last','nth']);
+      let q, ans;
+      if(kind==='first'){ q=`生日先後：${list}，誰最先過生日？`; ans=sorted[0].n; }
+      else if(kind==='last'){ q=`生日先後：${list}，誰最後過生日？`; ans=sorted[3].n; }
+      else { const k=rnd(2,3); q=`生日先後：${list}，第 ${ord[k]} 個過生日的是誰？`; ans=sorted[k-1].n; }
+      const opts=shuffle(people.map(p=>p.n));
+      return {lv:'adv', q, o:opts, a:opts.indexOf(ans), e:`照月份、日期由小排到大：${sorted.map(p=>`${p.mo}/${p.d} ${p.n}`).join(" → ")}。`};
+    });
+  }
+};
+
+const BASIC_KEEP = 3;   /* 基礎題只當暖身：每次隨機抽幾題就好（孩子大多會了）*/
+const ROUND_SIZE = 12;  /* 每一輪大約出幾題（避免一次太長，小朋友比較不會累）*/
+function startUnit(u){
+  state.unit = u;
+  const tag = (arr,lv)=>shuffle(arr).map(x=>Object.assign({lv}, x));
+  const basics = tag(u.levels.basic,"basic").slice(0, BASIC_KEEP);
+  let harder = [...tag(u.levels.adv,"adv"), ...tag(u.levels.chal,"chal")];
+  if(GEN[u.id]) harder = harder.concat(GEN[u.id]());   /* 隨機生成全新題目，無限練習 */
+  harder = shuffle(harder).slice(0, Math.max(ROUND_SIZE - basics.length, 4));
+  const all = [...basics, ...harder];
+  state.qlist = all.map(q=>{
+    if(q.w) return {type:"write", lv:q.lv, q:q.q, ans:q.ans, e:q.e};
+    if(q.fix) return {type:"fixchar", lv:q.lv, s:q.s, bad:q.bad, ans:q.ans, e:q.e};
+    const correctVal = q.o[q.a];
+    const opts = shuffle(q.o);
+    return {type:"choice", lv:q.lv, q:q.q, o:opts, a:opts.indexOf(correctVal), e:q.e, vis:q.vis};
+  });
+  state.idx = 0; state.correct = 0;
+  show("screenQuiz");
+  renderQ();
+}
+$("quizBack").onclick = ()=>{ renderUnits(); show("screenUnits"); };
+
+/* ---- 題目圖像（月曆 / 錢幣 / 積木 / 圖卡）---- */
+function renderVisual(v){
+  if(!v) return "";
+  if(v.type==="calendar") return calHTML(v);
+  if(v.type==="calendars") return v.months.map(calHTML).join("");
+  if(v.type==="coins") return coinsHTML(v.coins);
+  if(v.type==="blocks") return blocksHTML(v.tens, v.ones);
+  if(v.type==="pics") return picsHTML(v);
+  if(v.type==="measure") return measureHTML(v);
+  if(v.type==="letter") return letterHTML(v);
+  return "";
+}
+function letterHTML(v){
+  let html = `<div class="letter"><div class="lt-deco">💌</div>`;
+  html += `<div class="lt-to">${v.to}：</div>`;
+  html += `<div class="lt-body">`;
+  (v.lines||[]).forEach(l=> html += `<div>${l}</div>`);
+  html += `</div>`;
+  if(v.wish) html += `<div class="lt-wish">${v.wish}</div>`;
+  html += `<div class="lt-from">${v.from}　${v.sign||""}</div>`;
+  if(v.date) html += `<div class="lt-date">${v.date}</div>`;
+  return html + `</div>`;
+}
+function measureHTML(v){
+  const unitW = 30;
+  const items = v.items || [v];
+  let html = `<div class="measure">`;
+  items.forEach(it=>{
+    const w = it.n*unitW;
+    let unitsHtml = "";
+    if(it.unit){
+      let units=""; for(let i=0;i<it.n;i++) units += `<span class="u">${it.unit}</span>`;
+      unitsHtml = `<div class="munits">${units}</div>`;
+    }
+    html += `<div class="mrow"><div class="mlabel">${it.obj}</div>`+
+      `<div class="mbar">${svgObject(it.kind||'bar', w, it.color||'#e0884f')}${unitsHtml}</div></div>`;
+  });
+  if(v.note) html += `<div class="picnote">👉 ${v.note}</div>`;
+  return html + `</div>`;
+}
+/* 用 SVG 畫出真實物品造型（會依長度自動拉長）*/
+function svgObject(kind, w, color){
+  const h=28, W=Math.max(w,30);
+  const s = inner => `<svg width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" style="display:block">${inner}</svg>`;
+  switch(kind){
+    case 'pencil':{
+      const tip=14, bodyW=Math.max(W-9-tip,2);
+      return s(`<rect x="0" y="9" width="6" height="10" rx="2" fill="#f7a8c0"/>`+
+        `<rect x="6" y="9" width="3" height="10" fill="#c7ccd3"/>`+
+        `<rect x="9" y="9" width="${bodyW}" height="10" fill="#ffd23f" stroke="#e0a800"/>`+
+        `<polygon points="${W-tip},9 ${W-tip},19 ${W-3},14" fill="#e8c59a" stroke="#caa06a"/>`+
+        `<polygon points="${W-7},11 ${W-7},17 ${W-3},14" fill="#444"/>`);
+    }
+    case 'crayon':{
+      const tip=12, bodyW=Math.max(W-tip,2);
+      return s(`<rect x="0" y="9" width="${bodyW}" height="10" rx="3" fill="${color}" stroke="#00000022"/>`+
+        `<polygon points="${W-tip},9 ${W-tip},19 ${W-2},14" fill="${color}"/>`+
+        `<rect x="3" y="11" width="${Math.max(bodyW-6,2)}" height="2" fill="#ffffff66"/>`);
+    }
+    case 'straw':{
+      let stripes=''; for(let x=10;x<W;x+=14){ stripes+=`<line x1="${x}" y1="10" x2="${x-8}" y2="18" stroke="#fff" stroke-width="3"/>`; }
+      return s(`<rect x="0" y="10" width="${W}" height="8" rx="4" fill="#ff5d5d"/>${stripes}`);
+    }
+    case 'spoon':{
+      const handle=Math.max(W-18,4);
+      return s(`<rect x="0" y="11" width="${handle}" height="5" rx="2.5" fill="#b9c0c7"/>`+
+        `<ellipse cx="${W-9}" cy="14" rx="9" ry="11" fill="#cdd3da" stroke="#9aa3ad"/>`);
+    }
+    case 'ribbon':
+    case 'rope':{
+      const col = kind==='rope' ? '#b07a45' : color;
+      return s(`<path d="M2,14 Q ${W*0.2},4 ${W*0.4},14 T ${W*0.8},14 T ${W-2},14" stroke="${col}" stroke-width="7" fill="none" stroke-linecap="round"/>`);
+    }
+    case 'book':
+      return s(`<rect x="0" y="6" width="${W}" height="16" rx="2" fill="${color}" stroke="#00000022"/>`+
+        `<line x1="6" y1="6" x2="6" y2="22" stroke="#ffffff88" stroke-width="2"/>`);
+    case 'table':
+      return s(`<rect x="0" y="6" width="${W}" height="6" rx="2" fill="#c89b6a"/>`+
+        `<rect x="3" y="12" width="4" height="13" fill="#a87a4a"/>`+
+        `<rect x="${W-7}" y="12" width="4" height="13" fill="#a87a4a"/>`);
+    case 'paper':
+      return s(`<rect x="0" y="4" width="${W}" height="20" rx="2" fill="#fffef6" stroke="#c9c2b0"/>`);
+    default:
+      return s(`<rect x="0" y="9" width="${W}" height="10" rx="5" fill="${color}"/>`);
+  }
+}
+function calHTML(v){
+  const dow=["日","一","二","三","四","五","六"];
+  const head = dow.map((d,i)=>`<th class="${(i===0||i===6)?'wend':''}">${d}</th>`).join("");
+  const cells=[];
+  for(let i=0;i<v.first;i++) cells.push("");
+  for(let d=1; d<=v.days; d++) cells.push(d);
+  while(cells.length%7!==0) cells.push("");
+  let rows="";
+  for(let i=0;i<cells.length;i+=7){
+    let tds="";
+    for(let j=0;j<7;j++){
+      const c=cells[i+j];
+      const mk = "";  /* 不標示日期，讓孩子自己在月曆上找 */
+      const wend = ((j===0||j===6) && c) ? " wend":"";
+      tds += `<td class="cal-d${mk}${wend}">${c||""}</td>`;
+    }
+    rows += `<tr>${tds}</tr>`;
+  }
+  return `<div class="calwrap"><div class="caltitle">📅 ${v.title||(v.month+" 月")}</div>`+
+    `<table class="cal"><tr>${head}</tr>${rows}</table></div>`;
+}
+function coinsHTML(coins){
+  return `<div class="coins">`+coins.map(c=>`<span class="coin coin-${c}">${c}</span>`).join("")+`</div>`;
+}
+function blocksHTML(tens,ones){
+  let rods=""; for(let i=0;i<tens;i++) rods+=`<span class="rod"></span>`;
+  let cubes=""; for(let i=0;i<ones;i++) cubes+=`<span class="cube"></span>`;
+  return `<div class="blocks">`+
+    `<div class="blkgrp"><div class="rods">${rods}</div><div class="blklbl">${tens} 條（十）</div></div>`+
+    `<div class="blkgrp"><div class="cubes">${cubes}</div><div class="blklbl">${ones} 個（一）</div></div>`+
+    `</div>`;
+}
+function picsHTML(v){
+  let html=`<div class="pics">`;
+  v.rows.forEach(r=>{ const c = r.text ? r.text : r.icon.repeat(r.n); html += `<div class="picrow">${c}</div>`; });
+  if(v.note) html += `<div class="picnote">👉 ${v.note}</div>`;
+  return html+`</div>`;
+}
+
+function renderQ(){
+  state.answered = false;
+  const q = state.qlist[state.idx];
+  const total = state.qlist.length;
+  const d = DIFF[q.lv];
+  $("qmeta").innerHTML = `${state.unit.emoji} ${state.unit.name}　第 ${state.idx+1} / ${total} 題`+
+    `<span class="diffbadge ${d[1]}">${d[0]}</span>`;
+  $("qtext").textContent = q.q;
+  $("scoreLbl").textContent = "⭐ " + state.correct;
+  $("bar").style.width = (state.idx/total*100) + "%";
+  const fb = $("feedback"); fb.className="feedback"; fb.innerHTML="";
+  $("nextBtn").classList.remove("show");
+  $("qvisual").innerHTML = (q.type==="choice") ? renderVisual(q.vis) : "";
+  $("fixchar").classList.add("hide");
+
+  if(q.type==="write"){
+    $("opts").classList.add("hide"); $("opts").innerHTML="";
+    $("writepad").classList.remove("hide");
+    $("answerBox").classList.add("hide"); $("answerBox").innerHTML="";
+    $("revealBtn").classList.remove("hide");
+    requestAnimationFrame(setupPad);
+  }else if(q.type==="fixchar"){
+    $("qtext").textContent = "下面這句話有一個字寫錯了，先圈出錯字，再把正確的字寫出來：";
+    $("opts").classList.add("hide"); $("opts").innerHTML="";
+    $("writepad").classList.add("hide");
+    $("answerBox").classList.add("hide"); $("answerBox").innerHTML="";
+    $("revealBtn").classList.add("hide");
+    $("fixchar").classList.remove("hide");
+    renderFixSentence(q);
+  }else{
+    $("writepad").classList.add("hide");
+    $("opts").classList.remove("hide");
+    renderChoices(q);
+  }
+}
+
+/* ---- 改錯字：點字圈錯字 ---- */
+function renderFixSentence(q){
+  state.fixFound = false;
+  const cont = $("fixSentence");
+  cont.innerHTML = "";
+  [...q.s].forEach(ch=>{
+    const sp = document.createElement("span");
+    sp.className = "fixchar";
+    sp.textContent = ch;
+    sp.onclick = ()=>fixTap(q, ch, sp);
+    cont.appendChild(sp);
+  });
+}
+function fixTap(q, ch, el){
+  if(state.fixFound) return;
+  const fb = $("feedback");
+  if(ch === q.bad){
+    state.fixFound = true;
+    el.classList.add("circled");
+    beep("good"); confetti(el);
+    fb.className = "feedback good show";
+    fb.innerHTML = `🎯 找到錯字了！「${q.bad}」是錯的。現在把<b>正確的字</b>寫在格子裡，再按「看答案」核對。`;
+    $("writepad").classList.remove("hide");
+    $("revealBtn").classList.remove("hide");
+    requestAnimationFrame(setupPad);
+  }else{
+    beep("bad");
+    el.classList.add("nope");
+    fb.className = "feedback bad show";
+    fb.innerHTML = "這個字沒有錯，再找找看 🔎";
+    setTimeout(()=>{ el.classList.remove("nope"); if(!state.fixFound){ fb.className="feedback"; fb.innerHTML=""; } }, 1000);
+  }
+}
+
+/* ---- 選擇題 ---- */
+function renderChoices(q){
+  const opts = $("opts");
+  opts.innerHTML = "";
+  const labels = ["A","B","C","D"];
+  q.o.forEach((opt,i)=>{
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="badge">${labels[i]}</span><span>${opt}</span>`;
+    b.onclick = ()=>choose(i,b);
+    opts.appendChild(b);
+  });
+}
+function choose(i,btn){
+  if(state.answered) return;
+  state.answered = true;
+  const q = state.qlist[state.idx];
+  $("opts").querySelectorAll(".opt").forEach((b,idx)=>{
+    b.style.pointerEvents="none";
+    if(idx===q.a) b.classList.add("correct");
+    else if(idx===i) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  const fb = $("feedback");
+  if(i===q.a){
+    state.correct++; beep("good"); confetti(btn);
+    fb.className = "feedback good show";
+    fb.innerHTML = `🎉 ${PRAISE[Math.floor(Math.random()*PRAISE.length)]}<span class="explain">${q.e}</span>`;
+  }else{
+    beep("bad");
+    fb.className = "feedback bad show";
+    fb.innerHTML = `💡 正確答案是 <b>${q.o[q.a]}</b>。${CHEER[Math.floor(Math.random()*CHEER.length)]}<span class="explain">${q.e}</span>`;
+  }
+  $("scoreLbl").textContent = "⭐ " + state.correct;
+  $("nextBtn").classList.add("show");
+}
+
+/* ---- 手寫板（支援觸控筆 / 手指 / 滑鼠）---- */
+let pad = {ctx:null, drawing:false, mode:"ink", w:0, h:0, bound:false};
+function setupPad(){
+  const c = $("padCanvas");
+  const rect = c.getBoundingClientRect();
+  if(rect.width===0){ requestAnimationFrame(setupPad); return; }
+  const dpr = window.devicePixelRatio || 1;
+  c.width = Math.round(rect.width*dpr);
+  c.height = Math.round(rect.height*dpr);
+  const ctx = c.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  pad.ctx = ctx; pad.w = rect.width; pad.h = rect.height;
+  if(!pad.bound){ bindPad(c); pad.bound = true; }
+  setPen("ink");
+}
+function setPen(m){
+  pad.mode = m;
+  document.querySelectorAll(".pentool[data-pen]").forEach(b=>b.classList.toggle("on", b.dataset.pen===m));
+}
+function padPos(c,e){ const r=c.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top, p:e.pressure||0}; }
+function styleFor(pos){
+  const ctx = pad.ctx;
+  if(pad.mode==="erase"){ ctx.globalCompositeOperation="destination-out"; ctx.lineWidth=28; }
+  else { ctx.globalCompositeOperation="source-over"; ctx.strokeStyle="#2b3a55"; ctx.lineWidth = pos.p>0 ? 3+pos.p*9 : 6; }
+}
+function bindPad(c){
+  c.addEventListener("pointerdown", e=>{
+    e.preventDefault(); c.setPointerCapture(e.pointerId);
+    pad.drawing=true; const pos=padPos(c,e); styleFor(pos);
+    pad.ctx.beginPath(); pad.ctx.moveTo(pos.x,pos.y); pad.ctx.lineTo(pos.x+0.1,pos.y+0.1); pad.ctx.stroke();
+  });
+  c.addEventListener("pointermove", e=>{
+    if(!pad.drawing) return; e.preventDefault();
+    const pos=padPos(c,e); styleFor(pos);
+    pad.ctx.lineTo(pos.x,pos.y); pad.ctx.stroke();
+    pad.ctx.beginPath(); pad.ctx.moveTo(pos.x,pos.y);
+  });
+  const end = ()=>{ pad.drawing=false; };
+  c.addEventListener("pointerup", end);
+  c.addEventListener("pointercancel", end);
+  c.addEventListener("pointerleave", end);
+}
+function clearPad(){ if(pad.ctx) pad.ctx.clearRect(0,0,pad.w,pad.h); }
+document.querySelectorAll(".pentool[data-pen]").forEach(b=> b.onclick=()=>setPen(b.dataset.pen));
+$("clearPad").onclick = clearPad;
+$("revealBtn").onclick = ()=>{
+  const q = state.qlist[state.idx];
+  $("revealBtn").classList.add("hide");
+  const ab = $("answerBox");
+  ab.classList.remove("hide");
+  ab.innerHTML = `<div class="anslbl">正確答案是</div>
+    <div class="ansbig">${q.ans}</div>
+    <div class="ansexp">${q.e||""}</div>
+    <div class="selfcheck">
+      <button class="sc-ok" id="scOk">✅ 我寫對了</button>
+      <button class="sc-retry" id="scRetry">🔁 再寫一次</button>
+    </div>`;
+  $("scOk").onclick = ()=>{ state.correct++; $("scoreLbl").textContent="⭐ "+state.correct; beep("good"); confetti(); goNext(); };
+  $("scRetry").onclick = ()=>{ clearPad(); ab.classList.add("hide"); $("revealBtn").classList.remove("hide"); };
+};
+
+function goNext(){
+  state.idx++;
+  if(state.idx>=state.qlist.length) finish();
+  else renderQ();
+}
+$("nextBtn").onclick = goNext;
+
+/* ---- 結算 ---- */
+function finish(){
+  const total = state.qlist.length, c = state.correct;
+  const pct = c/total;
+  $("bar").style.width = "100%";
+  let stars = pct>=1?5 : pct>=0.8?4 : pct>=0.6?3 : pct>=0.4?2 : 1;
+  $("resStars").textContent = "⭐".repeat(stars) + "☆".repeat(5-stars);
+  $("resScore").textContent = `答對 ${c} / ${total} 題`;
+  let emoji, title, msg;
+  if(pct>=1){ emoji="🏆"; title="全部答對！太厲害了！"; msg="你是一年級小高手，給你五顆星！"; }
+  else if(pct>=0.8){ emoji="🎉"; title="表現超棒！"; msg="只差一點點就滿分囉，繼續加油！"; }
+  else if(pct>=0.6){ emoji="😀"; title="做得很好！"; msg="再練習幾次，一定會更厲害！"; }
+  else if(pct>=0.4){ emoji="💪"; title="有進步喔！"; msg="不要灰心，多練習就會越來越棒！"; }
+  else { emoji="🌱"; title="再試一次！"; msg="慢慢來，把小提示看清楚，你一定可以的！"; }
+  $("resEmoji").textContent = emoji;
+  $("resTitle").textContent = title;
+  $("resMsg").textContent = msg;
+  if(pct>=0.8){ for(let i=0;i<14;i++) setTimeout(()=>confetti(),i*70); beep("good"); }
+  show("screenResult");
+}
+$("againBtn").onclick = ()=>startUnit(state.unit);
+$("otherUnitBtn").onclick = ()=>{ renderUnits(); show("screenUnits"); };
+
+/* ---- 慶祝小動畫 ---- */
+function confetti(near){
+  const emojis = ["🎉","⭐","🌟","✨","🎊","💛","🏅"];
+  const e = document.createElement("div");
+  e.className = "floaty";
+  e.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  let x, y;
+  if(near){ const r = near.getBoundingClientRect(); x = r.left + r.width*Math.random(); y = r.top; }
+  else { x = Math.random()*window.innerWidth; y = window.innerHeight*0.4 + Math.random()*100; }
+  e.style.left = x + "px"; e.style.top = y + "px";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),1200);
+}
+
+/* ---- 音效開關 ---- */
+function applySoundIcon(){ $("soundBtn").textContent = soundOn ? "🔊" : "🔇"; }
+$("soundBtn").onclick = ()=>{
+  soundOn = !soundOn;
+  applySoundIcon();
+  try{ localStorage.setItem('snd', soundOn ? '1' : '0'); }catch(e){}
+};
+applySoundIcon();
+
+/* ---- 標題每次隨機換圖案 ---- */
+function randomTitle(){
+  const pool=["🌈","⭐","🚀","🦄","🎨","🏆","🌟","🎉","🍭","🐯","🦊","🌸","🎈","🧩","💎","🍀","🐬","🐰","🌞","🎪","🦁","🐠","🍎","✨"];
+  const a=pick(pool); let b=pick(pool); if(b===a) b=pick(pool);
+  $("mainTitle").textContent = `${a} 一年級期末闖關 ${b}`;
+}
+randomTitle();
+
+/* ---- 啟動 ---- */
+setSubject("chinese");
+</script>
+</body>
+</html>
